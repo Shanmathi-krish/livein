@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>FosterQuest - Choose Your Subject</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="/assets/css/theme.css">
+	<script defer src="/assets/js/main.js"></script>
+</head>
+<body data-page="subjects">
+	<header id="app-header"></header>
+	<main class="container fade-in">
+		<nav class="breadcrumbs" id="breadcrumbs" aria-label="Breadcrumb"></nav>
+		
+		<section aria-label="Subject Selection">
+			<div class="card">
+				<div class="card__body">
+					<h1 class="card__title">What would you like to learn today?</h1>
+					<p class="card__text">Choose a subject and we'll create a personalized learning experience just for you!</p>
+				</div>
+			</div>
+		</section>
+
+		<section aria-label="Subject Cards" style="margin-top:24px;">
+			<div class="grid grid--3">
+				<a class="card card--link subject-card" href="/pages/lessons.html?subject=math" data-subject="math">
+					<div class="subject-icon">🔢</div>
+					<div class="card__body">
+						<h3 class="card__title">Mathematics</h3>
+						<p class="card__text">Numbers, counting, addition, and subtraction</p>
+						<div class="subject-progress">
+							<div class="progress-bar">
+								<div class="progress-fill" style="width: 60%"></div>
+							</div>
+							<span class="progress-text">60% Complete</span>
+						</div>
+						<div class="subject-badges">
+							<span class="badge">🏆 3 Achievements</span>
+							<span class="badge">⭐ 5 Stars</span>
+						</div>
+					</div>
+				</a>
+
+				<a class="card card--link subject-card" href="/pages/lessons.html?subject=english" data-subject="english">
+					<div class="subject-icon">📚</div>
+					<div class="card__body">
+						<h3 class="card__title">English</h3>
+						<p class="card__text">Letters, words, reading, and writing</p>
+						<div class="subject-progress">
+							<div class="progress-bar">
+								<div class="progress-fill" style="width: 45%"></div>
+							</div>
+							<span class="progress-text">45% Complete</span>
+						</div>
+						<div class="subject-badges">
+							<span class="badge">🏆 2 Achievements</span>
+							<span class="badge">⭐ 3 Stars</span>
+						</div>
+					</div>
+				</a>
+
+				<a class="card card--link subject-card" href="/pages/lessons.html?subject=science" data-subject="science">
+					<div class="subject-icon">🔬</div>
+					<div class="card__body">
+						<h3 class="card__title">Science</h3>
+						<p class="card__text">Nature, animals, plants, and experiments</p>
+						<div class="subject-progress">
+							<div class="progress-bar">
+								<div class="progress-fill" style="width: 30%"></div>
+							</div>
+							<span class="progress-text">30% Complete</span>
+						</div>
+						<div class="subject-badges">
+							<span class="badge">🏆 1 Achievement</span>
+							<span class="badge">⭐ 2 Stars</span>
+						</div>
+					</div>
+				</a>
+
+				<a class="card card--link subject-card" href="/pages/lessons.html?subject=social" data-subject="social">
+					<div class="subject-icon">🤝</div>
+					<div class="card__body">
+						<h3 class="card__title">Social Skills</h3>
+						<p class="card__text">Making friends, sharing, and communication</p>
+						<div class="subject-progress">
+							<div class="progress-bar">
+								<div class="progress-fill" style="width: 80%"></div>
+							</div>
+							<span class="progress-text">80% Complete</span>
+						</div>
+						<div class="subject-badges">
+							<span class="badge">🏆 5 Achievements</span>
+							<span class="badge">⭐ 8 Stars</span>
+						</div>
+					</div>
+				</a>
+
+				<a class="card card--link subject-card" href="/pages/lessons.html?subject=art" data-subject="art">
+					<div class="subject-icon">🎨</div>
+					<div class="card__body">
+						<h3 class="card__title">Art & Creativity</h3>
+						<p class="card__text">Drawing, colors, and creative expression</p>
+						<div class="subject-progress">
+							<div class="progress-bar">
+								<div class="progress-fill" style="width: 25%"></div>
+							</div>
+							<span class="progress-text">25% Complete</span>
+						</div>
+						<div class="subject-badges">
+							<span class="badge">🏆 1 Achievement</span>
+							<span class="badge">⭐ 1 Star</span>
+						</div>
+					</div>
+				</a>
+
+				<a class="card card--link subject-card" href="/pages/lessons.html?subject=music" data-subject="music">
+					<div class="subject-icon">🎵</div>
+					<div class="card__body">
+						<h3 class="card__title">Music & Rhythm</h3>
+						<p class="card__text">Songs, instruments, and musical patterns</p>
+						<div class="subject-progress">
+							<div class="progress-bar">
+								<div class="progress-fill" style="width: 15%"></div>
+							</div>
+							<span class="progress-text">15% Complete</span>
+						</div>
+						<div class="subject-badges">
+							<span class="badge">🏆 0 Achievements</span>
+							<span class="badge">⭐ 0 Stars</span>
+						</div>
+					</div>
+				</a>
+			</div>
+		</section>
+
+		<section aria-label="AI Recommendations" style="margin-top:32px;">
+			<div class="card">
+				<div class="card__body">
+					<h2 class="card__title">🤖 AI Learning Recommendations</h2>
+					<p class="card__text">Based on your learning style and progress, here's what we suggest:</p>
+					<div class="recommendation-list">
+						<div class="recommendation-item">
+							<div class="recommendation-icon">🎯</div>
+							<div>
+								<h4>Focus on Math Today</h4>
+								<p>You're doing great with numbers! Try the addition challenge.</p>
+							</div>
+							<button class="btn btn--sm btn--primary">Start Now</button>
+						</div>
+						<div class="recommendation-item">
+							<div class="recommendation-icon">💡</div>
+							<div>
+								<h4>Practice Social Skills</h4>
+								<p>You're almost ready for the next level in communication!</p>
+							</div>
+							<button class="btn btn--sm btn--secondary">Continue</button>
+						</div>
+						<div class="recommendation-item">
+							<div class="recommendation-icon">🌟</div>
+							<div>
+								<h4>Try Something New</h4>
+								<p>Ready to explore music? It might help with your focus!</p>
+							</div>
+							<button class="btn btn--sm btn--accent">Explore</button>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+	</main>
+	<footer id="app-footer"></footer>
+	<style>
+		.subject-card {
+			position: relative;
+			overflow: hidden;
+		}
+		.subject-card::before {
+			content: '';
+			position: absolute;
+			top: 0;
+			left: 0;
+			right: 0;
+			height: 4px;
+			background: linear-gradient(90deg, var(--color-primary), var(--color-secondary));
+		}
+		.subject-icon {
+			font-size: 48px;
+			text-align: center;
+			margin-bottom: 16px;
+		}
+		.subject-progress {
+			margin: 12px 0;
+		}
+		.progress-bar {
+			width: 100%;
+			height: 8px;
+			background: #e5e7eb;
+			border-radius: 4px;
+			overflow: hidden;
+		}
+		.progress-fill {
+			height: 100%;
+			background: linear-gradient(90deg, var(--color-primary), var(--color-secondary));
+			border-radius: 4px;
+			transition: width 0.3s ease;
+		}
+		.progress-text {
+			font-size: 12px;
+			color: var(--text-light-color);
+			margin-top: 4px;
+		}
+		.subject-badges {
+			display: flex;
+			gap: 8px;
+			margin-top: 12px;
+		}
+		.badge {
+			background: var(--color-bg);
+			padding: 4px 8px;
+			border-radius: 12px;
+			font-size: 12px;
+			color: var(--text-light-color);
+		}
+		.recommendation-list {
+			display: flex;
+			flex-direction: column;
+			gap: 16px;
+			margin-top: 16px;
+		}
+		.recommendation-item {
+			display: flex;
+			align-items: center;
+			gap: 16px;
+			padding: 16px;
+			background: var(--color-bg);
+			border-radius: 12px;
+		}
+		.recommendation-icon {
+			font-size: 24px;
+			width: 40px;
+			text-align: center;
+		}
+		.recommendation-item > div:nth-child(2) {
+			flex: 1;
+		}
+		.recommendation-item h4 {
+			margin: 0 0 4px 0;
+			color: var(--color-primary);
+		}
+		.recommendation-item p {
+			margin: 0;
+			font-size: 14px;
+			color: var(--text-light-color);
+		}
+		.btn--accent {
+			background: var(--color-accent);
+			color: white;
+		}
+		.btn--accent:hover {
+			background: #e55a5a;
+		}
+	</style>
+	<script>
+		(function(){
+			// Handle subject selection
+			document.querySelectorAll('.subject-card').forEach(function(card){
+				card.addEventListener('click', function(e){
+					var subject = this.getAttribute('data-subject');
+					localStorage.setItem('fq_selected_subject', subject);
+					
+					// Add click animation
+					this.style.transform = 'scale(0.95)';
+					setTimeout(function(){
+						card.style.transform = '';
+					}, 150);
+				});
+			});
+
+			// Load user's learning profile
+			var profile = JSON.parse(localStorage.getItem('fq_profile') || '{}');
+			if(profile.standard){
+				// Filter content based on standard
+				document.querySelectorAll('.subject-card').forEach(function(card){
+					var subject = card.getAttribute('data-subject');
+					// Update progress based on user's actual progress
+					updateSubjectProgress(subject, card);
+				});
+			}
+		})();
+
+		function updateSubjectProgress(subject, card){
+			// Simulate loading user's actual progress
+			var progress = Math.floor(Math.random() * 80) + 10; // 10-90%
+			var achievements = Math.floor(Math.random() * 5);
+			var stars = Math.floor(Math.random() * 10);
+			
+			var progressFill = card.querySelector('.progress-fill');
+			var progressText = card.querySelector('.progress-text');
+			var badges = card.querySelectorAll('.badge');
+			
+			progressFill.style.width = progress + '%';
+			progressText.textContent = progress + '% Complete';
+			badges[0].textContent = '🏆 ' + achievements + ' Achievement' + (achievements !== 1 ? 's' : '');
+			badges[1].textContent = '⭐ ' + stars + ' Star' + (stars !== 1 ? 's' : '');
+		}
+	</script>
+</body>
+</html>
+

@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>FosterQuest - Achievements & Rewards</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="/assets/css/theme.css">
+	<script defer src="/assets/js/main.js"></script>
+</head>
+<body data-page="achievements">
+	<header id="app-header"></header>
+	<main class="container fade-in">
+		<nav class="breadcrumbs" id="breadcrumbs" aria-label="Breadcrumb"></nav>
+		
+		<section aria-label="Achievement Overview" style="margin-bottom:24px;">
+			<div class="card">
+				<div class="card__body">
+					<h1 class="card__title">🏆 Your Achievements</h1>
+					<p class="card__text">Celebrate your learning journey! Every step forward is worth celebrating.</p>
+					<div class="achievement-stats">
+						<div class="stat-item">
+							<div class="stat-number">12</div>
+							<div class="stat-label">Badges Earned</div>
+						</div>
+						<div class="stat-item">
+							<div class="stat-number">156</div>
+							<div class="stat-label">Stars Collected</div>
+						</div>
+						<div class="stat-item">
+							<div class="stat-number">8</div>
+							<div class="stat-label">Levels Completed</div>
+						</div>
+						<div class="stat-item">
+							<div class="stat-number">5</div>
+							<div class="stat-label">Streak Days</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<section aria-label="Recent Achievements" style="margin-bottom:24px;">
+			<h2 class="section-title">🌟 Recent Achievements</h2>
+			<div class="grid grid--2">
+				<div class="card achievement-card earned">
+					<div class="achievement-badge">🏆</div>
+					<div class="card__body">
+						<h3 class="card__title">Math Master</h3>
+						<p class="card__text">Completed 10 addition problems correctly!</p>
+						<div class="achievement-meta">
+							<span class="achievement-date">Earned 2 hours ago</span>
+							<span class="achievement-points">+50 points</span>
+						</div>
+					</div>
+				</div>
+				<div class="card achievement-card earned">
+					<div class="achievement-badge">⭐</div>
+					<div class="card__body">
+						<h3 class="card__title">Reading Star</h3>
+						<p class="card__text">Read 5 new words independently!</p>
+						<div class="achievement-meta">
+							<span class="achievement-date">Earned yesterday</span>
+							<span class="achievement-points">+30 points</span>
+						</div>
+					</div>
+				</div>
+				<div class="card achievement-card earned">
+					<div class="achievement-badge">🎯</div>
+					<div class="card__body">
+						<h3 class="card__title">Focus Champion</h3>
+						<p class="card__text">Completed a lesson without breaks!</p>
+						<div class="achievement-meta">
+							<span class="achievement-date">Earned 3 days ago</span>
+							<span class="achievement-points">+25 points</span>
+						</div>
+					</div>
+				</div>
+				<div class="card achievement-card earned">
+					<div class="achievement-badge">🤝</div>
+					<div class="card__body">
+						<h3 class="card__title">Social Butterfly</h3>
+						<p class="card__text">Completed 3 role-play scenarios!</p>
+						<div class="achievement-meta">
+							<span class="achievement-date">Earned 1 week ago</span>
+							<span class="achievement-points">+40 points</span>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<section aria-label="Available Achievements" style="margin-bottom:24px;">
+			<h2 class="section-title">🎯 Available Achievements</h2>
+			<div class="grid grid--3">
+				<div class="card achievement-card locked">
+					<div class="achievement-badge">🔥</div>
+					<div class="card__body">
+						<h3 class="card__title">Streak Master</h3>
+						<p class="card__text">Learn for 7 days in a row</p>
+						<div class="achievement-progress">
+							<div class="progress-bar">
+								<div class="progress-fill" style="width: 71%"></div>
+							</div>
+							<span class="progress-text">5/7 days</span>
+						</div>
+					</div>
+				</div>
+				<div class="card achievement-card locked">
+					<div class="achievement-badge">🧩</div>
+					<div class="card__body">
+						<h3 class="card__title">Puzzle Solver</h3>
+						<p class="card__text">Complete 5 puzzle games</p>
+						<div class="achievement-progress">
+							<div class="progress-bar">
+								<div class="progress-fill" style="width: 60%"></div>
+							</div>
+							<span class="progress-text">3/5 puzzles</span>
+						</div>
+					</div>
+				</div>
+				<div class="card achievement-card locked">
+					<div class="achievement-badge">🎨</div>
+					<div class="card__body">
+						<h3 class="card__title">Creative Artist</h3>
+						<p class="card__text">Complete 3 art activities</p>
+						<div class="achievement-progress">
+							<div class="progress-fill" style="width: 33%"></div>
+							<span class="progress-text">1/3 activities</span>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<section aria-label="Leaderboard" style="margin-bottom:24px;">
+			<h2 class="section-title">🏅 Class Leaderboard</h2>
+			<div class="card">
+				<div class="card__body">
+					<div class="leaderboard">
+						<div class="leaderboard-item rank-1">
+							<div class="rank">1</div>
+							<div class="player-avatar">👑</div>
+							<div class="player-info">
+								<h4>Alex Johnson</h4>
+								<p>Math Master • 245 points</p>
+							</div>
+							<div class="player-badge">🏆</div>
+						</div>
+						<div class="leaderboard-item rank-2">
+							<div class="rank">2</div>
+							<div class="player-avatar">👧</div>
+							<div class="player-info">
+								<h4>Emma Davis</h4>
+								<p>Reading Star • 198 points</p>
+							</div>
+							<div class="player-badge">🥈</div>
+						</div>
+						<div class="leaderboard-item rank-3 current-user">
+							<div class="rank">3</div>
+							<div class="player-avatar">👦</div>
+							<div class="player-info">
+								<h4>You</h4>
+								<p>Rising Star • 156 points</p>
+							</div>
+							<div class="player-badge">🥉</div>
+						</div>
+						<div class="leaderboard-item">
+							<div class="rank">4</div>
+							<div class="player-avatar">👦</div>
+							<div class="player-info">
+								<h4>Ryan Chen</h4>
+								<p>Social Skills • 142 points</p>
+							</div>
+							<div class="player-badge">⭐</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<section aria-label="Rewards Shop">
+			<h2 class="section-title">🛍️ Rewards Shop</h2>
+			<div class="grid grid--4">
+				<div class="card reward-card">
+					<div class="reward-icon">🎨</div>
+					<div class="card__body">
+						<h3 class="card__title">Art Kit</h3>
+						<p class="card__text">Unlock special drawing tools</p>
+						<div class="reward-cost">100 points</div>
+						<button class="btn btn--sm btn--primary">Redeem</button>
+					</div>
+				</div>
+				<div class="card reward-card">
+					<div class="reward-icon">🎵</div>
+					<div class="card__body">
+						<h3 class="card__title">Music Player</h3>
+						<p class="card__text">Access to learning songs</p>
+						<div class="reward-cost">75 points</div>
+						<button class="btn btn--sm btn--primary">Redeem</button>
+					</div>
+				</div>
+				<div class="card reward-card">
+					<div class="reward-icon">🎮</div>
+					<div class="card__body">
+						<h3 class="card__title">Extra Games</h3>
+						<p class="card__text">Unlock bonus game levels</p>
+						<div class="reward-cost">50 points</div>
+						<button class="btn btn--sm btn--primary">Redeem</button>
+					</div>
+				</div>
+				<div class="card reward-card">
+					<div class="reward-icon">🌟</div>
+					<div class="card__body">
+						<h3 class="card__title">Special Avatar</h3>
+						<p class="card__text">Get a unique character</p>
+						<div class="reward-cost">200 points</div>
+						<button class="btn btn--sm btn--secondary">Need 44 more</button>
+					</div>
+				</div>
+			</div>
+		</section>
+	</main>
+	<footer id="app-footer"></footer>
+	<style>
+		.achievement-stats {
+			display: grid;
+			grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+			gap: 16px;
+			margin-top: 20px;
+		}
+		.stat-item {
+			text-align: center;
+			padding: 16px;
+			background: var(--color-bg);
+			border-radius: 12px;
+		}
+		.stat-number {
+			font-size: 28px;
+			font-weight: bold;
+			color: var(--color-primary);
+			margin-bottom: 4px;
+		}
+		.stat-label {
+			font-size: 12px;
+			color: var(--text-light-color);
+		}
+		.achievement-card {
+			position: relative;
+			display: flex;
+			align-items: center;
+			gap: 16px;
+		}
+		.achievement-card.earned {
+			background: linear-gradient(135deg, #D1FAE5, #A7F3D0);
+			border: 2px solid #10B981;
+		}
+		.achievement-card.locked {
+			opacity: 0.7;
+			background: #F9FAFB;
+		}
+		.achievement-badge {
+			font-size: 32px;
+			width: 48px;
+			height: 48px;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			background: var(--color-bg);
+			border-radius: 50%;
+			flex-shrink: 0;
+		}
+		.achievement-meta {
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			margin-top: 8px;
+			font-size: 12px;
+		}
+		.achievement-date {
+			color: var(--text-light-color);
+		}
+		.achievement-points {
+			color: var(--color-primary);
+			font-weight: 600;
+		}
+		.achievement-progress {
+			margin-top: 8px;
+		}
+		.leaderboard {
+			display: flex;
+			flex-direction: column;
+			gap: 12px;
+		}
+		.leaderboard-item {
+			display: flex;
+			align-items: center;
+			gap: 16px;
+			padding: 12px;
+			border-radius: 12px;
+			background: var(--color-bg);
+		}
+		.leaderboard-item.rank-1 {
+			background: linear-gradient(135deg, #FEF3C7, #FDE68A);
+			border: 2px solid #F59E0B;
+		}
+		.leaderboard-item.rank-2 {
+			background: linear-gradient(135deg, #E5E7EB, #D1D5DB);
+			border: 2px solid #6B7280;
+		}
+		.leaderboard-item.rank-3 {
+			background: linear-gradient(135deg, #FED7AA, #FDBA74);
+			border: 2px solid #EA580C;
+		}
+		.leaderboard-item.current-user {
+			background: linear-gradient(135deg, #DBEAFE, #BFDBFE);
+			border: 2px solid #3B82F6;
+		}
+		.rank {
+			font-size: 20px;
+			font-weight: bold;
+			width: 32px;
+			text-align: center;
+		}
+		.player-avatar {
+			font-size: 24px;
+			width: 40px;
+			text-align: center;
+		}
+		.player-info {
+			flex: 1;
+		}
+		.player-info h4 {
+			margin: 0 0 4px 0;
+			font-size: 16px;
+		}
+		.player-info p {
+			margin: 0;
+			font-size: 12px;
+			color: var(--text-light-color);
+		}
+		.player-badge {
+			font-size: 20px;
+		}
+		.reward-card {
+			text-align: center;
+		}
+		.reward-icon {
+			font-size: 48px;
+			margin-bottom: 12px;
+		}
+		.reward-cost {
+			font-size: 18px;
+			font-weight: bold;
+			color: var(--color-primary);
+			margin: 8px 0;
+		}
+		.section-title {
+			font-family: var(--font-heading);
+			font-size: 24px;
+			margin-bottom: 16px;
+			color: var(--color-primary);
+		}
+	</style>
+	<script>
+		(function(){
+			// Animate achievement cards on load
+			document.querySelectorAll('.achievement-card.earned').forEach(function(card, index){
+				setTimeout(function(){
+					card.style.animation = 'bounce 0.6s ease-in-out';
+				}, index * 200);
+			});
+
+			// Handle reward redemption
+			document.querySelectorAll('.reward-card .btn').forEach(function(btn){
+				btn.addEventListener('click', function(){
+					var card = this.closest('.reward-card');
+					var cost = card.querySelector('.reward-cost').textContent;
+					
+					// Simulate redemption
+					this.textContent = 'Redeemed!';
+					this.disabled = true;
+					this.classList.remove('btn--primary', 'btn--secondary');
+					this.classList.add('btn--success');
+					
+					showToast('Reward redeemed successfully!', 'star.svg');
+					
+					// Add confetti effect
+					createConfetti();
+				});
+			});
+
+			// Create confetti animation
+			function createConfetti(){
+				for(var i = 0; i < 20; i++){
+					var confetti = document.createElement('div');
+					confetti.style.position = 'fixed';
+					confetti.style.width = '10px';
+					confetti.style.height = '10px';
+					confetti.style.background = ['var(--color-primary)', 'var(--color-secondary)', 'var(--color-accent)'][Math.floor(Math.random() * 3)];
+					confetti.style.left = Math.random() * 100 + '%';
+					confetti.style.top = '-10px';
+					confetti.style.borderRadius = '50%';
+					confetti.style.animation = 'confetti-fall 3s linear forwards';
+					confetti.style.zIndex = '1000';
+					document.body.appendChild(confetti);
+					
+					setTimeout(function(){
+						confetti.remove();
+					}, 3000);
+				}
+			}
+		})();
+	</script>
+	<style>
+		@keyframes confetti-fall {
+			0% { transform: translateY(-100px) rotate(0deg); opacity: 1; }
+			100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+		}
+		.btn--success {
+			background: #10B981;
+			color: white;
+		}
+	</style>
+</body>
+</html>
+

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>FosterQuest - Quizzes</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="/assets/css/theme.css">
+	<script defer src="/assets/js/main.js"></script>
+</head>
+<body data-page="quizzes">
+	<header id="app-header"></header>
+	<main class="container fade-in">
+		<nav class="breadcrumbs" id="breadcrumbs" aria-label="Breadcrumb"></nav>
+		<section class="grid grid--2">
+			<div class="card"><div class="card__body">
+				<h2 class="card__title">Multiple Choice</h2>
+				<p class="card__text">Pick the correct answer.</p>
+				<div id="mcq">
+					<p>What is 2 + 3?</p>
+					<div class="grid grid--2">
+						<button class="btn btn--secondary" data-answer="4">4</button>
+						<button class="btn btn--secondary" data-answer="5">5</button>
+						<button class="btn btn--secondary" data-answer="6">6</button>
+						<button class="btn btn--secondary" data-answer="7">7</button>
+					</div>
+				</div>
+			</div></div>
+			<div class="card"><div class="card__body">
+				<h2 class="card__title">Drag & Drop</h2>
+				<p class="card__text">Drag shapes to the matching outline.</p>
+				<div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
+					<div id="dd-source" style="display:flex;gap:8px;">
+						<div draggable="true" data-shape="circle" class="btn btn--accent" aria-grabbed="false">Circle</div>
+						<div draggable="true" data-shape="square" class="btn btn--accent" aria-grabbed="false">Square</div>
+					</div>
+					<div id="dd-targets" style="display:flex;gap:12px;">
+						<div data-accept="circle" class="card" style="width:120px;height:80px;display:grid;place-items:center;">⭕</div>
+						<div data-accept="square" class="card" style="width:120px;height:80px;display:grid;place-items:center;">▢</div>
+					</div>
+				</div>
+			</div></div>
+		</section>
+	</main>
+	<footer id="app-footer"></footer>
+	<script>
+		// MCQ
+		document.querySelectorAll('#mcq button').forEach(function(btn){
+			btn.addEventListener('click', function(){
+				if(btn.getAttribute('data-answer')==='5'){
+					var c = document.createElement('div'); c.className='toast'; c.innerHTML='<img class="toast__icon" src="/assets/img/star.svg" alt=""> Correct!'; document.body.appendChild(c); setTimeout(function(){c.remove()}, 1500);
+				} else {
+					var c2 = document.createElement('div'); c2.className='toast'; c2.innerHTML='Try again!'; document.body.appendChild(c2); setTimeout(function(){c2.remove()}, 1200);
+				}
+			});
+		});
+		// Drag & Drop
+		document.querySelectorAll('#dd-source [draggable=true]').forEach(function(el){
+			el.addEventListener('dragstart', function(e){ e.dataTransfer.setData('text/plain', el.getAttribute('data-shape')); el.setAttribute('aria-grabbed','true'); });
+			el.addEventListener('dragend', function(){ el.setAttribute('aria-grabbed','false'); });
+		});
+		document.querySelectorAll('#dd-targets [data-accept]').forEach(function(target){
+			target.addEventListener('dragover', function(e){ e.preventDefault(); target.style.outline='2px dashed var(--color-primary)'; });
+			target.addEventListener('dragleave', function(){ target.style.outline='none'; });
+			target.addEventListener('drop', function(e){
+				e.preventDefault(); target.style.outline='none';
+				var shape = e.dataTransfer.getData('text/plain');
+				if(shape === target.getAttribute('data-accept')){
+					target.textContent = '✅';
+					var c = document.createElement('div'); c.className='toast'; c.innerHTML='<img class="toast__icon" src="/assets/img/star.svg" alt=""> Great!'; document.body.appendChild(c); setTimeout(function(){c.remove()}, 1500);
+				} else {
+					var c2 = document.createElement('div'); c2.className='toast'; c2.innerHTML='Oops!'; document.body.appendChild(c2); setTimeout(function(){c2.remove()}, 1200);
+				}
+			});
+		});
+	</script>
+</body>
+</html>
+
+

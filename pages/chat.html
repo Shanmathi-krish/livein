@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>FosterQuest - Chat</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="/assets/css/theme.css">
+	<script defer src="/assets/js/main.js"></script>
+</head>
+<body data-page="chat">
+	<header id="app-header"></header>
+	<main class="container fade-in">
+		<nav class="breadcrumbs" id="breadcrumbs" aria-label="Breadcrumb"></nav>
+		<section class="card" aria-label="In-app chat">
+			<div class="card__body">
+				<div id="chat-window" style="height:300px;overflow:auto;display:flex;flex-direction:column;gap:8px;"></div>
+				<form id="chat-form" class="form" style="margin-top:8px;display:flex;gap:8px;">
+					<input id="chat-input" class="input" placeholder="Type a message..." aria-label="Message" />
+					<button class="btn btn--primary" type="submit">Send</button>
+				</form>
+			</div>
+		</section>
+	</main>
+	<footer id="app-footer"></footer>
+	<script>
+		(function(){
+			var win = document.getElementById('chat-window');
+			var form = document.getElementById('chat-form');
+			var input = document.getElementById('chat-input');
+			function addMessage(text, me){
+				var bubble = document.createElement('div');
+				bubble.style.alignSelf = me?'flex-end':'flex-start';
+				bubble.style.maxWidth = '75%';
+				bubble.style.padding = '8px 12px';
+				bubble.style.borderRadius = '12px';
+				bubble.style.boxShadow = 'var(--shadow-sm)';
+				bubble.style.background = me?'var(--color-primary)':'#fff';
+				bubble.style.color = me?'#003049':'#111827';
+				bubble.textContent = text;
+				win.appendChild(bubble); win.scrollTop = win.scrollHeight;
+			}
+			form.addEventListener('submit', function(e){ e.preventDefault(); var v = input.value.trim(); if(!v) return; addMessage(v, true); input.value=''; setTimeout(function(){ addMessage('Thanks for your message! 😊', false); }, 600); });
+		})();
+	</script>
+</body>
+</html>
+
+

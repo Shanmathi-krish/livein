@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>FosterQuest - Feedback</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="/assets/css/theme.css">
+	<script defer src="/assets/js/main.js"></script>
+</head>
+<body data-page="feedback">
+	<header id="app-header"></header>
+	<main class="container fade-in">
+		<nav class="breadcrumbs" id="breadcrumbs" aria-label="Breadcrumb"></nav>
+		<section class="card" aria-labelledby="feedback-title">
+			<div class="card__body">
+				<h1 id="feedback-title" class="card__title">Share Your Feedback</h1>
+				<p class="card__text">Help us make FosterQuest even better! Tell us about your learning experience.</p>
+				
+				<form id="feedback-form" class="form" style="margin-top:24px;">
+					<div class="form__row">
+						<label>How was your learning experience today?</label>
+						<div class="emoji-rating" role="radiogroup" aria-label="Rating">
+							<input type="radio" id="rating-1" name="rating" value="1" class="sr-only">
+							<label for="rating-1" class="emoji-btn" data-emoji="😢" title="Not good"></label>
+							
+							<input type="radio" id="rating-2" name="rating" value="2" class="sr-only">
+							<label for="rating-2" class="emoji-btn" data-emoji="😐" title="Okay"></label>
+							
+							<input type="radio" id="rating-3" name="rating" value="3" class="sr-only">
+							<label for="rating-3" class="emoji-btn" data-emoji="😊" title="Good"></label>
+							
+							<input type="radio" id="rating-4" name="rating" value="4" class="sr-only">
+							<label for="rating-4" class="emoji-btn" data-emoji="😄" title="Great"></label>
+							
+							<input type="radio" id="rating-5" name="rating" value="5" class="sr-only">
+							<label for="rating-5" class="emoji-btn" data-emoji="🤩" title="Amazing"></label>
+						</div>
+					</div>
+					
+					<div class="form__row">
+						<label for="feedback-text">Tell us more (optional)</label>
+						<textarea id="feedback-text" class="input" rows="4" placeholder="What did you like? What could be better? Any suggestions?"></textarea>
+					</div>
+					
+					<div class="form__row">
+						<label>What did you enjoy most?</label>
+						<div class="checkbox-group">
+							<label class="checkbox-item">
+								<input type="checkbox" name="enjoyed" value="lessons">
+								<span>📚 Lessons</span>
+							</label>
+							<label class="checkbox-item">
+								<input type="checkbox" name="enjoyed" value="games">
+								<span>🎮 Games</span>
+							</label>
+							<label class="checkbox-item">
+								<input type="checkbox" name="enjoyed" value="quizzes">
+								<span>🧩 Quizzes</span>
+							</label>
+							<label class="checkbox-item">
+								<input type="checkbox" name="enjoyed" value="rewards">
+								<span>🏆 Rewards</span>
+							</label>
+						</div>
+					</div>
+					
+					<button type="submit" class="btn btn--primary btn--lg">Submit Feedback</button>
+				</form>
+				
+				<div id="thank-you" style="display:none;text-align:center;padding:40px;">
+					<div id="confetti-container" style="position:relative;height:100px;margin-bottom:20px;"></div>
+					<div style="font-size:64px;margin-bottom:16px;">🎉</div>
+					<h2 style="color:var(--color-primary);margin-bottom:12px;">Thank You!</h2>
+					<p class="card__text">Your feedback helps us create better learning experiences for everyone!</p>
+					<button class="btn btn--secondary" onclick="window.location.href='/pages/dashboard.html'" style="margin-top:16px;">Back to Dashboard</button>
+				</div>
+			</div>
+		</section>
+	</main>
+	<footer id="app-footer"></footer>
+	<style>
+		.emoji-rating {
+			display: flex;
+			gap: 12px;
+			justify-content: center;
+			margin: 16px 0;
+		}
+		.emoji-btn {
+			font-size: 32px;
+			padding: 8px;
+			border-radius: 50%;
+			cursor: pointer;
+			transition: all 0.2s ease;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			width: 48px;
+			height: 48px;
+		}
+		.emoji-btn:hover {
+			transform: scale(1.2);
+			background: var(--color-bg);
+		}
+		.emoji-rating input:checked + .emoji-btn {
+			transform: scale(1.3);
+			background: var(--color-secondary);
+			box-shadow: var(--shadow-md);
+		}
+		.checkbox-group {
+			display: grid;
+			grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+			gap: 12px;
+			margin-top: 8px;
+		}
+		.checkbox-item {
+			display: flex;
+			align-items: center;
+			gap: 8px;
+			padding: 8px 12px;
+			border-radius: 8px;
+			background: var(--color-bg);
+			cursor: pointer;
+			transition: all 0.2s ease;
+		}
+		.checkbox-item:hover {
+			background: var(--color-primary);
+			color: #003049;
+		}
+		.checkbox-item input[type="checkbox"] {
+			margin: 0;
+		}
+		.confetti {
+			position: absolute;
+			width: 10px;
+			height: 10px;
+			background: var(--color-secondary);
+			animation: confetti-fall 3s linear infinite;
+		}
+		@keyframes confetti-fall {
+			0% { transform: translateY(-100px) rotate(0deg); opacity: 1; }
+			100% { transform: translateY(100px) rotate(360deg); opacity: 0; }
+		}
+	</style>
+	<script>
+		(function(){
+			var form = document.getElementById('feedback-form');
+			var thankYou = document.getElementById('thank-you');
+			var confettiContainer = document.getElementById('confetti-container');
+			
+			// Create confetti animation
+			function createConfetti(){
+				for(var i = 0; i < 20; i++){
+					var confetti = document.createElement('div');
+					confetti.className = 'confetti';
+					confetti.style.left = Math.random() * 100 + '%';
+					confetti.style.background = ['var(--color-primary)', 'var(--color-secondary)', 'var(--color-accent)'][Math.floor(Math.random() * 3)];
+					confetti.style.animationDelay = Math.random() * 2 + 's';
+					confettiContainer.appendChild(confetti);
+				}
+			}
+			
+			form.addEventListener('submit', function(e){
+				e.preventDefault();
+				
+				// Get form data
+				var rating = document.querySelector('input[name="rating"]:checked');
+				var text = document.getElementById('feedback-text').value;
+				var enjoyed = Array.from(document.querySelectorAll('input[name="enjoyed"]:checked')).map(cb => cb.value);
+				
+				// Simulate feedback submission
+				form.style.display = 'none';
+				thankYou.style.display = 'block';
+				thankYou.classList.add('fade-in');
+				
+				// Create confetti
+				createConfetti();
+				
+				// Show success message
+				showToast('Thank you for your feedback!', 'star.svg');
+				
+				// Save feedback to localStorage (for demo)
+				var feedback = {
+					rating: rating ? rating.value : null,
+					text: text,
+					enjoyed: enjoyed,
+					timestamp: new Date().toISOString()
+				};
+				localStorage.setItem('fq_feedback_' + Date.now(), JSON.stringify(feedback));
+			});
+		})();
+	</script>
+</body>
+</html>
+

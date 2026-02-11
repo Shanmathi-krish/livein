@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>FosterQuest - Teacher Dashboard</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="/assets/css/theme.css">
+	<script defer src="/assets/js/main.js"></script>
+</head>
+<body data-page="teacher-dashboard">
+	<header id="app-header"></header>
+	<main class="container fade-in">
+		<nav class="breadcrumbs" id="breadcrumbs" aria-label="Breadcrumb"></nav>
+		
+		<section aria-label="Class Overview" style="margin-bottom:24px;">
+			<div class="card">
+				<div class="card__body">
+					<h1 class="card__title">Your Class Dashboard</h1>
+					<p class="card__text">Monitor student progress and adapt teaching strategies.</p>
+					<div class="grid grid--4" style="margin-top:16px;">
+						<div class="stat-card">
+							<div class="stat-number">24</div>
+							<div class="stat-label">Active Students</div>
+						</div>
+						<div class="stat-card">
+							<div class="stat-number">156</div>
+							<div class="stat-label">Lessons Completed</div>
+						</div>
+						<div class="stat-card">
+							<div class="stat-number">89%</div>
+							<div class="stat-label">Average Engagement</div>
+						</div>
+						<div class="stat-card">
+							<div class="stat-number">12</div>
+							<div class="stat-label">New Achievements</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<section aria-label="Student Progress" style="margin-bottom:24px;">
+			<h2 class="section-title">Student Progress Overview</h2>
+			<div class="card">
+				<div class="card__body">
+					<div class="student-grid">
+						<div class="student-card">
+							<div class="student-avatar">👦</div>
+							<div class="student-info">
+								<h4>Alex Johnson</h4>
+								<p>Grade 2 • Math Focus</p>
+								<div class="progress-bar">
+									<div class="progress-fill" style="width: 75%"></div>
+								</div>
+								<span class="progress-text">75% Complete</span>
+							</div>
+							<div class="student-actions">
+								<button class="btn btn--sm btn--secondary">View Details</button>
+							</div>
+						</div>
+						<div class="student-card">
+							<div class="student-avatar">👧</div>
+							<div class="student-info">
+								<h4>Emma Davis</h4>
+								<p>Grade 1 • Reading Focus</p>
+								<div class="progress-bar">
+									<div class="progress-fill" style="width: 60%"></div>
+								</div>
+								<span class="progress-text">60% Complete</span>
+							</div>
+							<div class="student-actions">
+								<button class="btn btn--sm btn--secondary">View Details</button>
+							</div>
+						</div>
+						<div class="student-card">
+							<div class="student-avatar">👦</div>
+							<div class="student-info">
+								<h4>Ryan Chen</h4>
+								<p>Grade 3 • Social Skills</p>
+								<div class="progress-bar">
+									<div class="progress-fill" style="width: 90%"></div>
+								</div>
+								<span class="progress-text">90% Complete</span>
+							</div>
+							<div class="student-actions">
+								<button class="btn btn--sm btn--secondary">View Details</button>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<section aria-label="AI Insights" style="margin-bottom:24px;">
+			<h2 class="section-title">AI Teaching Insights</h2>
+			<div class="grid grid--2">
+				<div class="card">
+					<div class="card__body">
+						<h3 class="card__title">Learning Patterns</h3>
+						<div class="insight-list">
+							<div class="insight-item">
+								<div class="insight-icon">📈</div>
+								<div>
+									<h4>Peak Learning Time</h4>
+									<p>Students are most engaged between 10-11 AM</p>
+								</div>
+							</div>
+							<div class="insight-item">
+								<div class="insight-icon">🎯</div>
+								<div>
+									<h4>Recommended Focus</h4>
+									<p>Visual learning activities show 40% better retention</p>
+								</div>
+							</div>
+							<div class="insight-item">
+								<div class="insight-icon">⚡</div>
+								<div>
+									<h4>Attention Span</h4>
+									<p>Average focus time: 12 minutes (optimal for short activities)</p>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="card">
+					<div class="card__body">
+						<h3 class="card__title">Intervention Alerts</h3>
+						<div class="alert-list">
+							<div class="alert-item alert--warning">
+								<div class="alert-icon">⚠️</div>
+								<div>
+									<h4>Sarah needs support</h4>
+									<p>Struggling with number recognition - suggest visual aids</p>
+								</div>
+							</div>
+							<div class="alert-item alert--success">
+								<div class="alert-icon">✅</div>
+								<div>
+									<h4>Mike is excelling</h4>
+									<p>Ready for advanced math concepts</p>
+								</div>
+							</div>
+							<div class="alert-item alert--info">
+								<div class="alert-icon">💡</div>
+								<div>
+									<h4>Group activity suggestion</h4>
+									<p>Pair visual learners with kinesthetic learners</p>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<section aria-label="Quick Actions">
+			<h2 class="section-title">Teaching Tools</h2>
+			<div class="grid grid--4">
+				<a class="card card--link" href="/pages/lessons.html">
+					<img class="card__media" src="/assets/img/lessons.svg" alt="Lessons" />
+					<div class="card__body">
+						<h3 class="card__title">Create Lessons</h3>
+						<p class="card__text">Design custom activities</p>
+					</div>
+				</a>
+				<a class="card card--link" href="/pages/analytics.html">
+					<img class="card__media" src="/assets/img/analytics.svg" alt="Analytics" />
+					<div class="card__body">
+						<h3 class="card__title">Class Analytics</h3>
+						<p class="card__text">Detailed performance reports</p>
+					</div>
+				</a>
+				<a class="card card--link" href="/pages/chat.html">
+					<img class="card__media" src="/assets/img/chat.svg" alt="Chat" />
+					<div class="card__body">
+						<h3 class="card__title">Parent Communication</h3>
+						<p class="card__text">Share progress updates</p>
+					</div>
+				</a>
+				<a class="card card--link" href="/pages/admin.html">
+					<img class="card__media" src="/assets/img/admin.svg" alt="Admin" />
+					<div class="card__body">
+						<h3 class="card__title">Class Management</h3>
+						<p class="card__text">Manage students & content</p>
+					</div>
+				</a>
+			</div>
+		</section>
+	</main>
+	<footer id="app-footer"></footer>
+	<style>
+		.stat-card {
+			text-align: center;
+			padding: 20px;
+			background: var(--color-bg);
+			border-radius: 12px;
+		}
+		.stat-number {
+			font-size: 32px;
+			font-weight: bold;
+			color: var(--color-primary);
+			margin-bottom: 4px;
+		}
+		.stat-label {
+			font-size: 14px;
+			color: var(--text-light-color);
+		}
+		.student-grid {
+			display: grid;
+			grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+			gap: 16px;
+		}
+		.student-card {
+			display: flex;
+			align-items: center;
+			gap: 12px;
+			padding: 16px;
+			background: var(--color-bg);
+			border-radius: 12px;
+		}
+		.student-avatar {
+			font-size: 32px;
+			width: 48px;
+			height: 48px;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			background: var(--color-primary);
+			border-radius: 50%;
+		}
+		.student-info {
+			flex: 1;
+		}
+		.progress-bar {
+			width: 100%;
+			height: 6px;
+			background: #e5e7eb;
+			border-radius: 3px;
+			margin: 4px 0;
+		}
+		.progress-fill {
+			height: 100%;
+			background: var(--color-primary);
+			border-radius: 3px;
+			transition: width 0.3s ease;
+		}
+		.progress-text {
+			font-size: 12px;
+			color: var(--text-light-color);
+		}
+		.alert-list {
+			display: flex;
+			flex-direction: column;
+			gap: 12px;
+		}
+		.alert-item {
+			display: flex;
+			align-items: center;
+			gap: 12px;
+			padding: 12px;
+			border-radius: 8px;
+		}
+		.alert--warning {
+			background: #FEF3C7;
+			border-left: 4px solid #F59E0B;
+		}
+		.alert--success {
+			background: #D1FAE5;
+			border-left: 4px solid #10B981;
+		}
+		.alert--info {
+			background: #DBEAFE;
+			border-left: 4px solid #3B82F6;
+		}
+		.alert-icon {
+			font-size: 20px;
+		}
+		.section-title {
+			font-family: var(--font-heading);
+			font-size: 24px;
+			margin-bottom: 16px;
+			color: var(--color-primary);
+		}
+	</style>
+	<script>
+		(function(){
+			// Initialize teacher dashboard
+			var profile = JSON.parse(localStorage.getItem('fq_profile') || '{}');
+			if(profile.role !== 'Teacher'){
+				// Redirect to appropriate dashboard
+				window.location.href = '/pages/dashboard.html';
+			}
+		})();
+	</script>
+</body>
+</html>
+

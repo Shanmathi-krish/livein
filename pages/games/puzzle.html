@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Puzzle Blocks - FosterQuest</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="/assets/css/theme.css">
+	<style>
+		.board { display:grid; grid-template-columns:repeat(6,40px); gap:6px; justify-content:center; }
+		.cell { width:40px; height:40px; background:#e2e8f0; border-radius:8px; }
+		.piece { display:inline-block; padding:8px; background:#fff; border-radius:10px; box-shadow:var(--shadow-sm); cursor:grab; }
+		.piece div { width:40px; height:40px; background:#6EC1E4; border-radius:8px; margin:3px; display:inline-block; }
+	</style>
+	<script defer src="/assets/js/main.js"></script>
+</head>
+<body data-page="games">
+	<header id="app-header"></header>
+	<main class="container fade-in">
+		<nav class="breadcrumbs" id="breadcrumbs" aria-label="Breadcrumb"></nav>
+		<section class="card"><div class="card__body">
+			<h1 class="card__title">Puzzle Blocks</h1>
+			<p class="card__text">Drag the blue pieces to fill the board row.</p>
+			<div style="display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start;justify-content:center;">
+				<div class="board" id="pz-board" aria-label="Puzzle board">
+					<div class="cell" data-slot></div><div class="cell" data-slot></div><div class="cell" data-slot></div><div class="cell" data-slot></div><div class="cell" data-slot></div><div class="cell" data-slot></div>
+				</div>
+				<div id="pz-pieces" aria-label="Pieces">
+					<div class="piece" draggable="true" data-size="2"><div></div><div></div></div>
+					<div class="piece" draggable="true" data-size="3"><div></div><div></div><div></div></div>
+				</div>
+			</div>
+		</div></section>
+	</main>
+	<footer id="app-footer"></footer>
+	<script>
+	(function(){
+		var board = document.getElementById('pz-board');
+		var pieces = document.querySelectorAll('#pz-pieces .piece');
+		pieces.forEach(function(p){
+			p.addEventListener('dragstart', function(e){ e.dataTransfer.setData('text/plain', p.getAttribute('data-size')); });
+		});
+		board.addEventListener('dragover', function(e){ e.preventDefault(); });
+		board.addEventListener('drop', function(e){ e.preventDefault(); var size = parseInt(e.dataTransfer.getData('text/plain'),10)||0; var slots = board.querySelectorAll('[data-slot]'); var placed = 0; for(var i=0;i<slots.length && placed<size;i++){ if(!slots[i].firstChild){ var b = document.createElement('div'); b.style.width='100%'; b.style.height='100%'; b.style.background='#6EC1E4'; b.style.borderRadius='8px'; slots[i].appendChild(b); placed++; } } if(placed===size){ var t = document.createElement('div'); t.className='toast'; t.innerHTML='<img class="toast__icon" src="/assets/img/star.svg" alt=""> Nice!'; document.body.appendChild(t); setTimeout(function(){t.remove()}, 1200); } var complete=true; slots.forEach(function(s){ if(!s.firstChild) complete=false; }); if(complete){ var t2 = document.createElement('div'); t2.className='toast'; t2.innerHTML='Puzzle Completed! 🎉'; document.body.appendChild(t2); setTimeout(function(){t2.remove()}, 1600); }
+		});
+	})();
+	</script>
+</body>
+</html>
+
+

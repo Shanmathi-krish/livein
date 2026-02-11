@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>FosterQuest - Profile</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="/assets/css/theme.css">
+	<script defer src="/assets/js/main.js"></script>
+</head>
+<body data-page="profile">
+	<header id="app-header"></header>
+	<main class="container fade-in">
+		<nav class="breadcrumbs" id="breadcrumbs" aria-label="Breadcrumb"></nav>
+		<section class="grid grid--2">
+			<div class="card"><div class="card__body">
+				<h2 class="card__title">Profile</h2>
+				<div style="display:flex;align-items:center;gap:12px;">
+					<img id="p-avatar" src="/assets/img/avatar-default.svg" alt="Avatar" style="width:72px;height:72px;border-radius:50%;box-shadow:var(--shadow-sm);" />
+					<div>
+						<div id="p-name" class="card__title">Explorer</div>
+						<div id="p-role" class="card__text">Role</div>
+					</div>
+				</div>
+			</div></div>
+			<div class="card"><div class="card__body">
+				<h2 class="card__title">Preferences</h2>
+				<form id="pref-form" class="form">
+					<div class="form__row"><label for="pref-standard">Standard</label><select id="pref-standard" class="select"><option value="LKG">LKG</option><option value="UKG">UKG</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></div>
+					<div class="form__row"><label for="pref-theme">Theme</label><select id="pref-theme" class="select"><option value="default">Default</option><option value="ocean">Ocean</option><option value="sunny">Sunny</option><option value="coral">Coral</option></select></div>
+					<button class="btn btn--primary" type="submit">Save</button>
+				</form>
+			</div></div>
+		</section>
+	</main>
+	<footer id="app-footer"></footer>
+	<script>
+		(function(){
+			var p = (function(){ try { return JSON.parse(localStorage.getItem('fq_profile')||'{}'); } catch(e){ return {}; } })();
+			document.getElementById('p-name').textContent = p.name||'Explorer';
+			document.getElementById('p-role').textContent = p.role||'Student';
+			document.getElementById('p-avatar').src = p.avatar||'/assets/img/avatar-default.svg';
+			var f = document.getElementById('pref-form');
+			document.getElementById('pref-standard').value = p.standard||'LKG';
+			document.getElementById('pref-theme').value = p.theme||'default';
+			f.addEventListener('submit', function(e){ e.preventDefault(); p.standard = document.getElementById('pref-standard').value; p.theme = document.getElementById('pref-theme').value; localStorage.setItem('fq_profile', JSON.stringify(p)); var t = document.createElement('div'); t.className='toast'; t.innerHTML='<img class="toast__icon" src="/assets/img/star.svg" alt=""> Saved!'; document.body.appendChild(t); setTimeout(function(){t.remove()}, 1200); });
+		})();
+	</script>
+</body>
+</html>
+
+

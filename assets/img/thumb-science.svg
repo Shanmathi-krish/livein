@@ -1,0 +1,13 @@
+<svg width="200" height="120" viewBox="0 0 200 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="200" height="120" fill="#E6F3FF"/>
+<circle cx="100" cy="60" r="40" fill="#6EC1E4"/>
+<path d="M80 50h40v20H80z" fill="#FFD97D"/>
+<circle cx="90" cy="60" r="8" fill="#FF7F7F"/>
+<circle cx="110" cy="60" r="8" fill="#FF7F7F"/>
+<path d="M70 40l20 20M130 40l-20 20" stroke="#2D3748" stroke-width="2"/>
+<text x="100" y="100" text-anchor="middle" font-family="Poppins" font-size="14" fill="#2D3748">Science</text>
+</svg>
+
+
+
+

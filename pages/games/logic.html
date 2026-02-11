@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Logic Quest - FosterQuest</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="/assets/css/theme.css">
+	<script defer src="/assets/js/main.js"></script>
+</head>
+<body data-page="games">
+	<header id="app-header"></header>
+	<main class="container fade-in">
+		<nav class="breadcrumbs" id="breadcrumbs" aria-label="Breadcrumb"></nav>
+		<section class="card"><div class="card__body">
+			<h1 class="card__title">Logic Quest</h1>
+			<p class="card__text">Which object does NOT belong?</p>
+			<div class="grid grid--4" id="logic-options">
+				<button class="card" data-tag="fruit" style="padding:12px;">🍎</button>
+				<button class="card" data-tag="fruit" style="padding:12px;">🍌</button>
+				<button class="card" data-tag="animal" style="padding:12px;">🐶</button>
+				<button class="card" data-tag="fruit" style="padding:12px;">🍓</button>
+			</div>
+		</div></section>
+	</main>
+	<footer id="app-footer"></footer>
+	<script>
+		(function(){
+			document.querySelectorAll('#logic-options button').forEach(function(btn){
+				btn.addEventListener('click', function(){
+					if(btn.getAttribute('data-tag')==='animal'){
+						var t = document.createElement('div'); t.className='toast'; t.innerHTML='<img class="toast__icon" src="/assets/img/star.svg" alt=""> Correct!'; document.body.appendChild(t); setTimeout(function(){t.remove()}, 1200);
+					} else {
+						var t2 = document.createElement('div'); t2.className='toast'; t2.innerHTML='Try again!'; document.body.appendChild(t2); setTimeout(function(){t2.remove()}, 1000);
+					}
+				});
+			});
+		})();
+	</script>
+</body>
+</html>
+
+

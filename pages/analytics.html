@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>FosterQuest - Analytics</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="/assets/css/theme.css">
+	<script defer src="/assets/js/main.js"></script>
+</head>
+<body data-page="analytics">
+	<header id="app-header"></header>
+	<main class="container fade-in">
+		<nav class="breadcrumbs" id="breadcrumbs" aria-label="Breadcrumb"></nav>
+		
+		<section class="card" aria-labelledby="progress-title">
+			<div class="card__body">
+				<h1 id="progress-title" class="card__title">Learning Progress & Analytics</h1>
+				<p class="card__text">Track your learning journey with detailed insights and beautiful visualizations.</p>
+			</div>
+		</section>
+
+		<!-- Progress Overview -->
+		<section class="grid grid--4" style="margin-top:24px;">
+			<div class="card progress-card">
+				<div class="card__body">
+					<div class="progress-header">
+						<h3 class="card__title">Overall Progress</h3>
+						<span class="progress-badge">85%</span>
+					</div>
+					<div class="progress-circle-large" style="--value: 306deg" data-label="85%">
+						<div class="progress-circle-inner">
+							<span class="progress-percentage">85%</span>
+							<span class="progress-label">Complete</span>
+						</div>
+					</div>
+					<p class="card__text">Great job! You're making excellent progress.</p>
+				</div>
+			</div>
+
+			<div class="card progress-card">
+				<div class="card__body">
+					<div class="progress-header">
+						<h3 class="card__title">Time This Week</h3>
+						<span class="progress-badge">12.5h</span>
+					</div>
+					<div class="time-chart">
+						<div class="time-bar">
+							<div class="time-fill" style="width: 75%"></div>
+						</div>
+						<div class="time-labels">
+							<span>Goal: 15h</span>
+							<span>75%</span>
+						</div>
+					</div>
+					<p class="card__text">Almost reached your weekly goal!</p>
+				</div>
+			</div>
+
+			<div class="card progress-card">
+				<div class="card__body">
+					<div class="progress-header">
+						<h3 class="card__title">Lessons Completed</h3>
+						<span class="progress-badge">24</span>
+					</div>
+					<div class="lessons-grid">
+						<div class="lesson-item completed">Math</div>
+						<div class="lesson-item completed">English</div>
+						<div class="lesson-item completed">Science</div>
+						<div class="lesson-item in-progress">Colors</div>
+					</div>
+					<p class="card__text">3 subjects mastered, 1 in progress</p>
+				</div>
+			</div>
+
+			<div class="card progress-card">
+				<div class="card__body">
+					<div class="progress-header">
+						<h3 class="card__title">Games Played</h3>
+						<span class="progress-badge">18</span>
+					</div>
+					<div class="games-stats">
+						<div class="game-stat">
+							<span class="stat-icon">🧠</span>
+							<span class="stat-text">Memory: 8</span>
+						</div>
+						<div class="game-stat">
+							<span class="stat-icon">🧩</span>
+							<span class="stat-text">Puzzle: 6</span>
+						</div>
+						<div class="game-stat">
+							<span class="stat-icon">🔢</span>
+							<span class="stat-text">Math: 4</span>
+						</div>
+					</div>
+					<p class="card__text">Great variety in your learning!</p>
+				</div>
+			</div>
+		</section>
+
+		<!-- Detailed Charts -->
+		<section class="grid grid--2" style="margin-top:24px;">
+			<div class="card chart-card">
+				<div class="card__body">
+					<h3 class="card__title">Learning Activity</h3>
+					<p class="card__text">Time spent on different activities this week</p>
+					<div class="activity-chart">
+						<div class="chart-bar">
+							<div class="bar-label">Videos</div>
+							<div class="bar-container">
+								<div class="bar-fill" style="width: 60%; background: var(--color-primary);"></div>
+								<span class="bar-value">6h</span>
+							</div>
+						</div>
+						<div class="chart-bar">
+							<div class="bar-label">Games</div>
+							<div class="bar-container">
+								<div class="bar-fill" style="width: 40%; background: var(--color-secondary);"></div>
+								<span class="bar-value">4h</span>
+							</div>
+						</div>
+						<div class="chart-bar">
+							<div class="bar-label">Reading</div>
+							<div class="bar-container">
+								<div class="bar-fill" style="width: 25%; background: var(--color-accent);"></div>
+								<span class="bar-value">2.5h</span>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<div class="card chart-card">
+				<div class="card__body">
+					<h3 class="card__title">Subject Progress</h3>
+					<p class="card__text">Your progress across different subjects</p>
+					<div class="subject-progress">
+						<div class="subject-item">
+							<div class="subject-info">
+								<span class="subject-name">Mathematics</span>
+								<span class="subject-percentage">95%</span>
+							</div>
+							<div class="subject-bar">
+								<div class="subject-fill" style="width: 95%; background: linear-gradient(90deg, var(--color-primary), var(--color-primary-dark));"></div>
+							</div>
+						</div>
+						<div class="subject-item">
+							<div class="subject-info">
+								<span class="subject-name">English</span>
+								<span class="subject-percentage">80%</span>
+							</div>
+							<div class="subject-bar">
+								<div class="subject-fill" style="width: 80%; background: linear-gradient(90deg, var(--color-secondary), var(--color-secondary-dark));"></div>
+							</div>
+						</div>
+						<div class="subject-item">
+							<div class="subject-info">
+								<span class="subject-name">Science</span>
+								<span class="subject-percentage">70%</span>
+							</div>
+							<div class="subject-bar">
+								<div class="subject-fill" style="width: 70%; background: linear-gradient(90deg, var(--color-accent), var(--color-accent-dark));"></div>
+							</div>
+						</div>
+						<div class="subject-item">
+							<div class="subject-info">
+								<span class="subject-name">Colors & Shapes</span>
+								<span class="subject-percentage">45%</span>
+							</div>
+							<div class="subject-bar">
+								<div class="subject-fill" style="width: 45%; background: linear-gradient(90deg, var(--color-success), var(--color-warning));"></div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- Achievements Section -->
+		<section class="card" style="margin-top:24px;">
+			<div class="card__body">
+				<h3 class="card__title">Recent Achievements</h3>
+				<p class="card__text">Celebrate your learning milestones!</p>
+				<div class="achievements-grid">
+					<div class="achievement-item">
+						<div class="achievement-icon">🏆</div>
+						<div class="achievement-info">
+							<h4>Math Master</h4>
+							<p>Completed 10 math lessons</p>
+							<span class="achievement-date">2 days ago</span>
+						</div>
+					</div>
+					<div class="achievement-item">
+						<div class="achievement-icon">⭐</div>
+						<div class="achievement-info">
+							<h4>Memory Champion</h4>
+							<p>Solved 5 memory games</p>
+							<span class="achievement-date">1 week ago</span>
+						</div>
+					</div>
+					<div class="achievement-item">
+						<div class="achievement-icon">🎯</div>
+						<div class="achievement-info">
+							<h4>Perfect Score</h4>
+							<p>Got 100% on 3 quizzes</p>
+							<span class="achievement-date">2 weeks ago</span>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- Export Section -->
+		<section class="card" style="margin-top:24px;">
+			<div class="card__body">
+				<h3 class="card__title">Export Progress Data</h3>
+				<p class="card__text">Download your learning progress and share with parents or teachers.</p>
+				<div class="export-actions">
+					<button class="btn btn--secondary" onclick="exportData('csv')">
+						<img src="/assets/img/download.svg" alt="Download" width="16" height="16" />
+						Export CSV
+					</button>
+					<button class="btn btn--primary" onclick="exportData('pdf')">
+						<img src="/assets/img/pdf.svg" alt="PDF" width="16" height="16" />
+						Export PDF Report
+					</button>
+					<button class="btn btn--accent" onclick="shareProgress()">
+						<img src="/assets/img/share.svg" alt="Share" width="16" height="16" />
+						Share Progress
+					</button>
+				</div>
+			</div>
+		</section>
+	</main>
+	<footer id="app-footer"></footer>
+	
+	<script>
+		function exportData(format) {
+			// Simulate data export
+			var data = {
+				overallProgress: 85,
+				timeThisWeek: '12.5h',
+				lessonsCompleted: 24,
+				gamesPlayed: 18,
+				subjects: {
+					math: 95,
+					english: 80,
+					science: 70,
+					colors: 45
+				},
+				activities: {
+					videos: '6h',
+					games: '4h',
+					reading: '2.5h'
+				}
+			};
+			
+			if (format === 'csv') {
+				// Generate CSV content
+				var csvContent = "Subject,Progress,Time Spent\n";
+				csvContent += "Mathematics,95%,6h\n";
+				csvContent += "English,80%,4h\n";
+				csvContent += "Science,70%,2.5h\n";
+				csvContent += "Colors & Shapes,45%,1h\n";
+				
+				// Create and download file
+				var blob = new Blob([csvContent], { type: 'text/csv' });
+				var url = window.URL.createObjectURL(blob);
+				var a = document.createElement('a');
+				a.href = url;
+				a.download = 'fosterquest-progress.csv';
+				a.click();
+				window.URL.revokeObjectURL(url);
+				
+				showToast('CSV file downloaded successfully!', 'download.svg');
+			} else if (format === 'pdf') {
+				// Simulate PDF generation
+				showToast('PDF report is being generated...', 'pdf.svg');
+				setTimeout(() => {
+					showToast('PDF report downloaded successfully!', 'pdf.svg');
+				}, 2000);
+			}
+		}
+		
+		function shareProgress() {
+			if (navigator.share) {
+				navigator.share({
+					title: 'My FosterQuest Progress',
+					text: 'Check out my learning progress on FosterQuest!',
+					url: window.location.href
+				}).then(() => {
+					showToast('Progress shared successfully!', 'share.svg');
+				}).catch(() => {
+					showToast('Sharing cancelled', 'info.svg');
+				});
+			} else {
+				// Fallback for browsers that don't support Web Share API
+				var shareText = 'Check out my FosterQuest progress: ' + window.location.href;
+				navigator.clipboard.writeText(shareText).then(() => {
+					showToast('Progress link copied to clipboard!', 'share.svg');
+				}).catch(() => {
+					showToast('Unable to share progress', 'warning.svg');
+				});
+			}
+		}
+		
+		function showToast(message, icon) {
+			// Create toast notification
+			var toast = document.createElement('div');
+			toast.className = 'toast';
+			toast.innerHTML = '<img src="/assets/img/' + icon + '" alt="Icon" width="16" height="16" />' + message;
+			toast.style.cssText = 'position:fixed;top:20px;right:20px;background:white;padding:12px 16px;border-radius:8px;box-shadow:0 4px 12px rgba(0,0,0,0.15);z-index:1000;display:flex;align-items:center;gap:8px;animation:slideIn 0.3s ease-out;';
+			
+			document.body.appendChild(toast);
+			
+			setTimeout(() => {
+				toast.style.animation = 'slideOut 0.3s ease-in';
+				setTimeout(() => {
+					document.body.removeChild(toast);
+				}, 300);
+			}, 3000);
+		}
+		
+		// Add CSS for toast animations
+		var style = document.createElement('style');
+		style.textContent = `
+			@keyframes slideIn {
+				from { transform: translateX(100%); opacity: 0; }
+				to { transform: translateX(0); opacity: 1; }
+			}
+			@keyframes slideOut {
+				from { transform: translateX(0); opacity: 1; }
+				to { transform: translateX(100%); opacity: 0; }
+			}
+		`;
+		document.head.appendChild(style);
+	</script>
+</body>
+</html>
+
+

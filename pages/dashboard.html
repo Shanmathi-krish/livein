@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>FosterQuest - Dashboard</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="/assets/css/theme.css">
+	<script defer src="/assets/js/main.js"></script>
+</head>
+<body data-page="dashboard">
+	<header id="app-header"></header>
+	<main class="container fade-in">
+		<nav class="breadcrumbs" id="breadcrumbs" aria-label="Breadcrumb"></nav>
+		
+		<!-- Welcome Section -->
+		<section class="dashboard-welcome">
+			<div class="welcome-card">
+				<div class="welcome-content">
+					<div class="welcome-avatar">
+						<img id="profile-avatar" src="/assets/img/avatar-default.svg" alt="Profile" />
+					</div>
+					<div class="welcome-text">
+						<h1 id="profile-name" class="welcome-title">Welcome back, Explorer!</h1>
+						<p class="welcome-subtitle">Ready to continue your learning journey? Let's explore something new today!</p>
+					</div>
+				</div>
+				<div class="welcome-stats">
+					<div class="stat-item">
+						<span class="stat-number">24</span>
+						<span class="stat-label">Lessons Completed</span>
+					</div>
+					<div class="stat-item">
+						<span class="stat-number">8</span>
+						<span class="stat-label">Games Played</span>
+					</div>
+					<div class="stat-item">
+						<span class="stat-number">5</span>
+						<span class="stat-label">Achievements</span>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- Progress Overview -->
+		<section class="progress-overview">
+			<div class="grid grid--3">
+				<div class="progress-card">
+					<div class="progress-header">
+						<h3 class="progress-title">Weekly Progress</h3>
+						<span class="progress-badge">85%</span>
+					</div>
+					<div class="progress-circle-large" style="--value: 306deg" data-label="85%">
+						<div class="progress-circle-inner">
+							<span class="progress-percentage">85%</span>
+							<span class="progress-label">Complete</span>
+						</div>
+					</div>
+					<p class="progress-text">Great job! You're making excellent progress this week.</p>
+				</div>
+				
+				<div class="progress-card">
+					<div class="progress-header">
+						<h3 class="progress-title">Learning Streak</h3>
+						<span class="progress-badge">7 days</span>
+					</div>
+					<div class="streak-visual">
+						<div class="streak-days">
+							<div class="day active">M</div>
+							<div class="day active">T</div>
+							<div class="day active">W</div>
+							<div class="day active">T</div>
+							<div class="day active">F</div>
+							<div class="day active">S</div>
+							<div class="day active">S</div>
+						</div>
+					</div>
+					<p class="progress-text">Amazing! You've been learning every day this week.</p>
+				</div>
+				
+				<a class="progress-card recommended-card pulse glow" href="/pages/lessons.html">
+					<div class="progress-header">
+						<h3 class="progress-title">Recommended Next</h3>
+						<span class="progress-badge">New</span>
+					</div>
+					<div class="recommended-content">
+						<div class="recommended-icon">📚</div>
+						<h4 class="recommended-title">Math Adventure</h4>
+						<p class="recommended-text">AI suggests a fun addition lesson for you!</p>
+					</div>
+					<div class="recommended-action">
+						<span class="btn btn--primary">Start Learning</span>
+					</div>
+				</a>
+			</div>
+		</section>
+
+		<!-- Quick Access -->
+		<section class="quick-access">
+			<h2 class="section-title">Quick Access</h2>
+			<div class="grid grid--4">
+				<a class="quick-access-card" href="/pages/subjects.html">
+					<div class="quick-icon">
+						<img src="/assets/img/lessons.svg" alt="Subjects" width="32" height="32">
+					</div>
+					<h3 class="quick-title">Subjects</h3>
+					<p class="quick-text">Choose what to learn</p>
+					<span class="quick-arrow">→</span>
+				</a>
+				<a class="quick-access-card" href="/pages/games.html">
+					<div class="quick-icon">
+						<img src="/assets/img/games.svg" alt="Games" width="32" height="32">
+					</div>
+					<h3 class="quick-title">Games</h3>
+					<p class="quick-text">Play interactive games</p>
+					<span class="quick-arrow">→</span>
+				</a>
+				<a class="quick-access-card" href="/pages/achievements.html">
+					<div class="quick-icon">
+						<img src="/assets/img/trophy.svg" alt="Achievements" width="32" height="32">
+					</div>
+					<h3 class="quick-title">Achievements</h3>
+					<p class="quick-text">View your rewards</p>
+					<span class="quick-arrow">→</span>
+				</a>
+				<a class="quick-access-card" href="/pages/social-skills.html">
+					<div class="quick-icon">
+						<img src="/assets/img/social.svg" alt="Social Skills" width="32" height="32">
+					</div>
+					<h3 class="quick-title">Social Skills</h3>
+					<p class="quick-text">Practice conversations</p>
+					<span class="quick-arrow">→</span>
+				</a>
+			</div>
+		</section>
+	</main>
+	<footer id="app-footer"></footer>
+</body>
+</html>
+
+

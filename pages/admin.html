@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>FosterQuest - Admin</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="/assets/css/theme.css">
+	<script defer src="/assets/js/main.js"></script>
+</head>
+<body data-page="admin">
+	<header id="app-header"></header>
+	<main class="container fade-in">
+		<nav class="breadcrumbs" id="breadcrumbs" aria-label="Breadcrumb"></nav>
+		<section class="grid grid--3" aria-label="Admin Controls">
+			<div class="card"><div class="card__body"><h2 class="card__title">Users</h2><p class="card__text">Manage accounts</p><button class="btn btn--primary">Open</button></div></div>
+			<div class="card"><div class="card__body"><h2 class="card__title">Lessons</h2><p class="card__text">Drag & drop moderation</p><button class="btn btn--secondary">Open</button></div></div>
+			<div class="card"><div class="card__body"><h2 class="card__title">Access</h2><p class="card__text">Toggle permissions</p><div class="toggle" role="switch" aria-checked="false" tabindex="0"></div></div></div>
+		</section>
+	</main>
+	<footer id="app-footer"></footer>
+	<script>
+		document.addEventListener('click', function(e){
+			if(e.target.classList.contains('toggle')){
+				e.target.classList.toggle('is-on');
+				e.target.setAttribute('aria-checked', e.target.classList.contains('is-on')?'true':'false');
+			}
+		});
+	</script>
+</body>
+</html>
+
+

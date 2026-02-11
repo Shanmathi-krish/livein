@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>FosterQuest - Parent Dashboard</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="/assets/css/theme.css">
+	<script defer src="/assets/js/main.js"></script>
+</head>
+<body data-page="parent-dashboard">
+	<header id="app-header"></header>
+	<main class="container fade-in">
+		<nav class="breadcrumbs" id="breadcrumbs" aria-label="Breadcrumb"></nav>
+		
+		<section aria-label="Child Overview" style="margin-bottom:24px;">
+			<div class="card">
+				<div class="card__body">
+					<h1 class="card__title">Your Child's Learning Journey</h1>
+					<p class="card__text">Track progress, celebrate achievements, and support their growth.</p>
+					<div class="grid grid--3" style="margin-top:16px;">
+						<div class="progress-card">
+							<div class="progress-circle" style="--value: 75deg" data-label="75%" aria-label="Math Progress"></div>
+							<h3>Math Progress</h3>
+							<p>Addition & Subtraction</p>
+						</div>
+						<div class="progress-card">
+							<div class="progress-circle" style="--value: 60deg" data-label="60%" aria-label="Reading Progress"></div>
+							<h3>Reading Progress</h3>
+							<p>Phonics & Sight Words</p>
+						</div>
+						<div class="progress-card">
+							<div class="progress-circle" style="--value: 90deg" data-label="90%" aria-label="Social Skills"></div>
+							<h3>Social Skills</h3>
+							<p>Communication & Sharing</p>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<section aria-label="Recent Activity" style="margin-bottom:24px;">
+			<h2 class="section-title">Recent Learning Activity</h2>
+			<div class="grid grid--2">
+				<div class="card">
+					<div class="card__body">
+						<h3 class="card__title">Today's Achievements</h3>
+						<div class="achievement-list">
+							<div class="achievement-item">
+								<span class="achievement-icon">🏆</span>
+								<div>
+									<h4>Math Master</h4>
+									<p>Completed 5 addition problems correctly!</p>
+									<small>2 hours ago</small>
+								</div>
+							</div>
+							<div class="achievement-item">
+								<span class="achievement-icon">⭐</span>
+								<div>
+									<h4>Reading Star</h4>
+									<p>Read 3 new words independently</p>
+									<small>4 hours ago</small>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="card">
+					<div class="card__body">
+						<h3 class="card__title">Learning Insights</h3>
+						<div class="insight-item">
+							<div class="insight-icon">📊</div>
+							<div>
+								<h4>Focus Time</h4>
+								<p>Average session: 15 minutes (up 20% this week)</p>
+							</div>
+						</div>
+						<div class="insight-item">
+							<div class="insight-icon">🎯</div>
+							<div>
+								<h4>Strengths</h4>
+								<p>Visual learning and pattern recognition</p>
+							</div>
+						</div>
+						<div class="insight-item">
+							<div class="insight-icon">💡</div>
+							<div>
+								<h4>Areas to Support</h4>
+								<p>Number sequencing and fine motor skills</p>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<section aria-label="Quick Actions">
+			<h2 class="section-title">Quick Actions</h2>
+			<div class="grid grid--4">
+				<a class="card card--link" href="/pages/analytics.html">
+					<img class="card__media" src="/assets/img/analytics.svg" alt="Analytics" />
+					<div class="card__body">
+						<h3 class="card__title">View Reports</h3>
+						<p class="card__text">Detailed progress analysis</p>
+					</div>
+				</a>
+				<a class="card card--link" href="/pages/lessons.html">
+					<img class="card__media" src="/assets/img/lessons.svg" alt="Lessons" />
+					<div class="card__body">
+						<h3 class="card__title">Assign Lessons</h3>
+						<p class="card__text">Recommend activities</p>
+					</div>
+				</a>
+				<a class="card card--link" href="/pages/chat.html">
+					<img class="card__media" src="/assets/img/chat.svg" alt="Chat" />
+					<div class="card__body">
+						<h3 class="card__title">Message Teacher</h3>
+						<p class="card__text">Connect with educators</p>
+					</div>
+				</a>
+				<a class="card card--link" href="/pages/settings.html">
+					<img class="card__media" src="/assets/img/settings.svg" alt="Settings" />
+					<div class="card__body">
+						<h3 class="card__title">Settings</h3>
+						<p class="card__text">Customize preferences</p>
+					</div>
+				</a>
+			</div>
+		</section>
+	</main>
+	<footer id="app-footer"></footer>
+	<style>
+		.progress-card {
+			text-align: center;
+			padding: 16px;
+			background: var(--color-bg);
+			border-radius: 12px;
+		}
+		.achievement-list {
+			display: flex;
+			flex-direction: column;
+			gap: 12px;
+		}
+		.achievement-item {
+			display: flex;
+			align-items: center;
+			gap: 12px;
+			padding: 12px;
+			background: var(--color-bg);
+			border-radius: 8px;
+		}
+		.achievement-icon {
+			font-size: 24px;
+		}
+		.insight-item {
+			display: flex;
+			align-items: center;
+			gap: 12px;
+			padding: 12px 0;
+			border-bottom: 1px solid var(--color-bg);
+		}
+		.insight-item:last-child {
+			border-bottom: none;
+		}
+		.insight-icon {
+			font-size: 20px;
+			width: 32px;
+			text-align: center;
+		}
+		.section-title {
+			font-family: var(--font-heading);
+			font-size: 24px;
+			margin-bottom: 16px;
+			color: var(--color-primary);
+		}
+	</style>
+	<script>
+		(function(){
+			// Initialize parent dashboard
+			var profile = JSON.parse(localStorage.getItem('fq_profile') || '{}');
+			if(profile.role !== 'Parent'){
+				// Redirect to appropriate dashboard
+				window.location.href = '/pages/dashboard.html';
+			}
+		})();
+	</script>
+</body>
+</html>
+

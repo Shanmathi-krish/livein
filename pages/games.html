@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>FosterQuest - Games</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="/assets/css/theme.css">
+	<script defer src="/assets/js/main.js"></script>
+</head>
+<body data-page="games">
+	<header id="app-header"></header>
+	<main class="container fade-in">
+		<nav class="breadcrumbs" id="breadcrumbs" aria-label="Breadcrumb"></nav>
+		
+		<!-- Page Header -->
+		<section class="page-header">
+			<div class="page-header-content">
+				<div class="page-header-text">
+					<h1 class="page-title">Fun Learning Games</h1>
+					<p class="page-subtitle">Play interactive games designed to make learning fun and engaging! Each game helps develop different skills while having a great time.</p>
+				</div>
+				<div class="page-header-stats">
+					<div class="stat-item">
+						<span class="stat-number">12</span>
+						<span class="stat-label">Available Games</span>
+					</div>
+					<div class="stat-item">
+						<span class="stat-number">5</span>
+						<span class="stat-label">Categories</span>
+					</div>
+					<div class="stat-item">
+						<span class="stat-number">3-11</span>
+						<span class="stat-label">Age Range</span>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- Filters Section -->
+		<section class="filters-section">
+			<div class="filters-card">
+				<h3 class="filters-title">Filter Games</h3>
+				<div class="filters-grid">
+					<div class="filter-group">
+						<label for="filter-category" class="filter-label">Category</label>
+						<select id="filter-category" class="select">
+							<option value="all">All Games</option>
+							<option value="memory">Memory Games</option>
+							<option value="puzzle">Puzzle Games</option>
+							<option value="logic">Logic Games</option>
+							<option value="math">Math Games</option>
+							<option value="language">Language Games</option>
+						</select>
+					</div>
+					<div class="filter-group">
+						<label for="filter-difficulty" class="filter-label">Difficulty</label>
+						<select id="filter-difficulty" class="select">
+							<option value="all">All Levels</option>
+							<option value="easy">Easy</option>
+							<option value="medium">Medium</option>
+							<option value="hard">Hard</option>
+						</select>
+					</div>
+					<div class="filter-group">
+						<label for="filter-age" class="filter-label">Age Range</label>
+						<select id="filter-age" class="select">
+							<option value="all">All Ages</option>
+							<option value="3-5">Ages 3-5</option>
+							<option value="6-8">Ages 6-8</option>
+							<option value="9-11">Ages 9-11</option>
+						</select>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<section class="grid grid--3" aria-label="Game Cards" style="margin-top:24px;" id="games-container">
+			<!-- Memory Games -->
+			<div class="card game-card" data-category="memory" data-difficulty="easy" data-age="3-5">
+				<img class="card__media" src="/assets/img/game-memory.svg" alt="Memory Game" />
+				<div class="card__body">
+					<div class="game-badges">
+						<span class="badge badge--primary">Memory</span>
+						<span class="badge badge--success">Easy</span>
+					</div>
+					<h3 class="card__title">Memory Match</h3>
+					<p class="card__text">Flip cards and find matching pairs! Great for improving concentration and memory skills.</p>
+					<div class="game-stats">
+						<div class="stat">
+							<span class="stat-label">Best Score:</span>
+							<span class="stat-value">12 pairs</span>
+						</div>
+						<div class="stat">
+							<span class="stat-label">Time:</span>
+							<span class="stat-value">2:30</span>
+						</div>
+					</div>
+					<div class="game-actions">
+						<a href="/pages/games/memory.html" class="btn btn--primary">
+							<img src="/assets/img/play.svg" alt="Play" width="16" height="16" />
+							Play Now
+						</a>
+						<button class="btn btn--secondary" onclick="showGameInfo('memory')">
+							<img src="/assets/img/info.svg" alt="Info" width="16" height="16" />
+							Info
+						</button>
+					</div>
+				</div>
+			</div>
+
+			<!-- Puzzle Games -->
+			<div class="card game-card" data-category="puzzle" data-difficulty="medium" data-age="6-8">
+				<img class="card__media" src="/assets/img/game-puzzle.svg" alt="Puzzle Game" />
+				<div class="card__body">
+					<div class="game-badges">
+						<span class="badge badge--accent">Puzzle</span>
+						<span class="badge badge--warning">Medium</span>
+					</div>
+					<h3 class="card__title">Shape Puzzle</h3>
+					<p class="card__text">Drag and drop shapes to complete colorful puzzles! Develops spatial reasoning and problem-solving skills.</p>
+					<div class="game-stats">
+						<div class="stat">
+							<span class="stat-label">Levels:</span>
+							<span class="stat-value">15/20</span>
+						</div>
+						<div class="stat">
+							<span class="stat-label">Stars:</span>
+							<span class="stat-value">⭐⭐⭐</span>
+						</div>
+					</div>
+					<div class="game-actions">
+						<a href="/pages/games/puzzle.html" class="btn btn--primary">
+							<img src="/assets/img/play.svg" alt="Play" width="16" height="16" />
+							Play Now
+						</a>
+						<button class="btn btn--secondary" onclick="showGameInfo('puzzle')">
+							<img src="/assets/img/info.svg" alt="Info" width="16" height="16" />
+							Info
+						</button>
+					</div>
+				</div>
+			</div>
+
+			<!-- Logic Games -->
+			<div class="card game-card" data-category="logic" data-difficulty="hard" data-age="9-11">
+				<img class="card__media" src="/assets/img/game-logic.svg" alt="Logic Game" />
+				<div class="card__body">
+					<div class="game-badges">
+						<span class="badge badge--secondary">Logic</span>
+						<span class="badge badge--error">Hard</span>
+					</div>
+					<h3 class="card__title">Logic Quest</h3>
+					<p class="card__text">Solve challenging logic puzzles and brain teasers! Perfect for developing critical thinking skills.</p>
+					<div class="game-stats">
+						<div class="stat">
+							<span class="stat-label">Solved:</span>
+							<span class="stat-value">8/12</span>
+						</div>
+						<div class="stat">
+							<span class="stat-label">Streak:</span>
+							<span class="stat-value">5 days</span>
+						</div>
+					</div>
+					<div class="game-actions">
+						<a href="/pages/games/logic.html" class="btn btn--primary">
+							<img src="/assets/img/play.svg" alt="Play" width="16" height="16" />
+							Play Now
+						</a>
+						<button class="btn btn--secondary" onclick="showGameInfo('logic')">
+							<img src="/assets/img/info.svg" alt="Info" width="16" height="16" />
+							Info
+						</button>
+					</div>
+				</div>
+			</div>
+
+			<!-- Math Games -->
+			<div class="card game-card" data-category="math" data-difficulty="easy" data-age="6-8">
+				<img class="card__media" src="/assets/img/game-math.svg" alt="Math Game" />
+				<div class="card__body">
+					<div class="game-badges">
+						<span class="badge badge--primary">Math</span>
+						<span class="badge badge--success">Easy</span>
+					</div>
+					<h3 class="card__title">Number Adventure</h3>
+					<p class="card__text">Help the friendly monster collect numbers and solve math problems in this exciting adventure!</p>
+					<div class="game-stats">
+						<div class="stat">
+							<span class="stat-label">Score:</span>
+							<span class="stat-value">1,250</span>
+						</div>
+						<div class="stat">
+							<span class="stat-label">Accuracy:</span>
+							<span class="stat-value">95%</span>
+						</div>
+					</div>
+					<div class="game-actions">
+						<a href="/pages/games/math.html" class="btn btn--primary">
+							<img src="/assets/img/play.svg" alt="Play" width="16" height="16" />
+							Play Now
+						</a>
+						<button class="btn btn--secondary" onclick="showGameInfo('math')">
+							<img src="/assets/img/info.svg" alt="Info" width="16" height="16" />
+							Info
+						</button>
+					</div>
+				</div>
+			</div>
+
+			<!-- Language Games -->
+			<div class="card game-card" data-category="language" data-difficulty="medium" data-age="6-8">
+				<img class="card__media" src="/assets/img/game-language.svg" alt="Language Game" />
+				<div class="card__body">
+					<div class="game-badges">
+						<span class="badge badge--accent">Language</span>
+						<span class="badge badge--warning">Medium</span>
+					</div>
+					<h3 class="card__title">Word Builder</h3>
+					<p class="card__text">Create words from letter tiles and expand your vocabulary! Great for spelling and reading skills.</p>
+					<div class="game-stats">
+						<div class="stat">
+							<span class="stat-label">Words:</span>
+							<span class="stat-value">45</span>
+						</div>
+						<div class="stat">
+							<span class="stat-label">Longest:</span>
+							<span class="stat-value">8 letters</span>
+						</div>
+					</div>
+					<div class="game-actions">
+						<a href="/pages/games/language.html" class="btn btn--primary">
+							<img src="/assets/img/play.svg" alt="Play" width="16" height="16" />
+							Play Now
+						</a>
+						<button class="btn btn--secondary" onclick="showGameInfo('language')">
+							<img src="/assets/img/info.svg" alt="Info" width="16" height="16" />
+							Info
+						</button>
+					</div>
+				</div>
+			</div>
+
+			<!-- Science Games -->
+			<div class="card game-card" data-category="science" data-difficulty="medium" data-age="9-11">
+				<img class="card__media" src="/assets/img/game-science.svg" alt="Science Game" />
+				<div class="card__body">
+					<div class="game-badges">
+						<span class="badge badge--success">Science</span>
+						<span class="badge badge--warning">Medium</span>
+					</div>
+					<h3 class="card__title">Planet Explorer</h3>
+					<p class="card__text">Explore the solar system and learn about planets, stars, and space! Discover amazing facts about our universe.</p>
+					<div class="game-stats">
+						<div class="stat">
+							<span class="stat-label">Planets:</span>
+							<span class="stat-value">8/8</span>
+						</div>
+						<div class="stat">
+							<span class="stat-label">Facts:</span>
+							<span class="stat-value">25</span>
+						</div>
+					</div>
+					<div class="game-actions">
+						<a href="/pages/games/science.html" class="btn btn--primary">
+							<img src="/assets/img/play.svg" alt="Play" width="16" height="16" />
+							Play Now
+						</a>
+						<button class="btn btn--secondary" onclick="showGameInfo('science')">
+							<img src="/assets/img/info.svg" alt="Info" width="16" height="16" />
+							Info
+						</button>
+					</div>
+				</div>
+			</div>
+		</section>
+	</main>
+	<footer id="app-footer"></footer>
+	
+	<!-- Game Info Modal -->
+	<div id="game-info-modal" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.8);z-index:1000;display:flex;align-items:center;justify-content:center;">
+		<div style="position:relative;width:90%;max-width:500px;background:#fff;border-radius:12px;overflow:hidden;box-shadow:var(--shadow-lg);">
+			<button id="close-info-modal" style="position:absolute;top:12px;right:12px;background:rgba(0,0,0,0.5);color:#fff;border:none;border-radius:50%;width:32px;height:32px;cursor:pointer;z-index:1001;display:flex;align-items:center;justify-content:center;">×</button>
+			<div style="padding:24px;">
+				<h3 id="info-modal-title" style="margin:0 0 16px 0;color:#0f172a;"></h3>
+				<div id="info-modal-content" style="color:#475569;line-height:1.6;"></div>
+			</div>
+		</div>
+	</div>
+	
+	<script>
+		function filterGames(){
+			var categoryFilter = document.getElementById('filter-category').value;
+			var difficultyFilter = document.getElementById('filter-difficulty').value;
+			var ageFilter = document.getElementById('filter-age').value;
+			var games = document.querySelectorAll('.game-card');
+			
+			games.forEach(function(game){
+				var category = game.getAttribute('data-category');
+				var difficulty = game.getAttribute('data-difficulty');
+				var age = game.getAttribute('data-age');
+				
+				var showCategory = categoryFilter === 'all' || category === categoryFilter;
+				var showDifficulty = difficultyFilter === 'all' || difficulty === difficultyFilter;
+				var showAge = ageFilter === 'all' || age === ageFilter;
+				
+				if(showCategory && showDifficulty && showAge){
+					game.style.display = 'block';
+					game.style.animation = 'fadeIn 0.3s ease-in';
+				} else {
+					game.style.display = 'none';
+				}
+			});
+		}
+		
+		function showGameInfo(gameType){
+			var modal = document.getElementById('game-info-modal');
+			var title = document.getElementById('info-modal-title');
+			var content = document.getElementById('info-modal-content');
+			
+			var gameInfo = {
+				'memory': {
+					title: 'Memory Match Game',
+					content: 'This game helps improve concentration and memory skills. Players flip cards to find matching pairs. Great for developing visual memory and attention to detail. Perfect for ages 3-5!'
+				},
+				'puzzle': {
+					title: 'Shape Puzzle Game',
+					content: 'Develop spatial reasoning and problem-solving skills by dragging and dropping shapes to complete colorful puzzles. This game enhances visual-spatial intelligence and logical thinking. Recommended for ages 6-8.'
+				},
+				'logic': {
+					title: 'Logic Quest Game',
+					content: 'Challenge your critical thinking with logic puzzles and brain teasers. This game develops reasoning skills, pattern recognition, and analytical thinking. Best suited for ages 9-11.'
+				},
+				'math': {
+					title: 'Number Adventure Game',
+					content: 'Join a friendly monster on a math adventure! Collect numbers and solve problems while having fun. This game strengthens number sense, basic arithmetic, and mathematical reasoning. Great for ages 6-8.'
+				},
+				'language': {
+					title: 'Word Builder Game',
+					content: 'Expand your vocabulary by creating words from letter tiles. This game improves spelling, reading skills, and word recognition. Perfect for developing language skills in ages 6-8.'
+				},
+				'science': {
+					title: 'Planet Explorer Game',
+					content: 'Explore the solar system and discover amazing facts about planets, stars, and space! This game teaches astronomy concepts and scientific thinking. Ideal for curious minds aged 9-11.'
+				}
+			};
+			
+			var info = gameInfo[gameType] || {title: 'Game Information', content: 'Information not available.'};
+			title.textContent = info.title;
+			content.textContent = info.content;
+			modal.style.display = 'flex';
+			document.body.style.overflow = 'hidden';
+		}
+		
+		function closeGameInfoModal(){
+			var modal = document.getElementById('game-info-modal');
+			modal.style.display = 'none';
+			document.body.style.overflow = '';
+		}
+		
+		// Event listeners
+		document.addEventListener('DOMContentLoaded', function(){
+			// Filter event listeners
+			document.getElementById('filter-category').addEventListener('change', filterGames);
+			document.getElementById('filter-difficulty').addEventListener('change', filterGames);
+			document.getElementById('filter-age').addEventListener('change', filterGames);
+			
+			// Modal event listeners
+			document.getElementById('close-info-modal').addEventListener('click', closeGameInfoModal);
+			document.getElementById('game-info-modal').addEventListener('click', function(e){
+				if(e.target === this){
+					closeGameInfoModal();
+				}
+			});
+			
+			// Close modal with Escape key
+			document.addEventListener('keydown', function(e){
+				if(e.key === 'Escape'){
+					closeGameInfoModal();
+				}
+			});
+		});
+	</script>
+</body>
+</html>
+
+

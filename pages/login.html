@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>FosterQuest - Login</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="/assets/css/theme.css">
+	<script defer src="/assets/js/main.js"></script>
+</head>
+<body data-page="login">
+	<header id="app-header"></header>
+	<main class="container fade-in">
+		<nav class="breadcrumbs" id="breadcrumbs" aria-label="Breadcrumb"></nav>
+		<div class="grid grid--2" role="region" aria-label="Login and Profile Setup">
+			<section class="card" aria-labelledby="login-title">
+				<div class="card__body">
+					<h1 id="login-title" class="card__title">Sign in</h1>
+					<form id="login-form" class="form" aria-describedby="login-desc">
+						<p id="login-desc" class="card__text">Choose role and personalize your profile.</p>
+						<div class="form__row">
+							<label for="role">Role</label>
+							<select class="select" id="role" required aria-label="Select role">
+								<option value="">Choose your role</option>
+								<option value="Student">Student (LKG-5th)</option>
+								<option value="Parent">Parent/Guardian</option>
+								<option value="Teacher">Teacher/Educator</option>
+								<option value="Admin">Administrator</option>
+							</select>
+						</div>
+						<div class="form__row">
+							<label for="name">Name</label>
+							<input id="name" class="input" type="text" placeholder="Your name" required />
+						</div>
+						<div class="form__row">
+							<label for="standard">Standard</label>
+							<select class="select" id="standard" aria-label="Select standard">
+								<option value="LKG">LKG</option>
+								<option value="UKG">UKG</option>
+								<option value="1">1</option>
+								<option value="2">2</option>
+								<option value="3">3</option>
+								<option value="4">4</option>
+								<option value="5">5</option>
+							</select>
+						</div>
+						<div class="form__row">
+							<label for="theme">Theme</label>
+							<select class="select" id="theme" aria-label="Select theme">
+								<option value="default">Default</option>
+								<option value="ocean">Ocean</option>
+								<option value="sunny">Sunny</option>
+								<option value="coral">Coral</option>
+							</select>
+						</div>
+						<div class="form__row">
+							<label for="avatar">Avatar</label>
+							<input id="avatar" class="file" type="file" accept="image/*" />
+						</div>
+						<button type="submit" class="btn btn--primary btn--lg">Sign In</button>
+						<p class="card__text" style="text-align:center;margin-top:12px;">
+							Don't have an account? <a href="/pages/signup.html" style="color:var(--color-primary);">Sign up here</a>
+						</p>
+						<p class="card__text" style="text-align:center;margin-top:8px;">
+							<a href="/pages/forgot-password.html" style="color:var(--color-accent);">Forgot your password?</a>
+						</p>
+					</form>
+				</div>
+			</section>
+			<section class="card" aria-labelledby="info-title">
+				<img class="card__media" src="/assets/img/welcome.png" alt="Children learning illustration" />
+				<div class="card__body">
+					<h2 id="info-title" class="card__title">Playful and Safe</h2>
+					<p class="card__text">Learn with videos, games, and friendly AI helpers. Your data stays safe.</p>
+					<a class="btn btn--secondary" href="/pages/lessons.html">Start Demo</a>
+				</div>
+			</section>
+		</div>
+	</main>
+	<footer id="app-footer"></footer>
+</body>
+</html>
+
+

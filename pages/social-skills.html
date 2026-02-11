@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>FosterQuest - Social Skills Training</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="/assets/css/theme.css">
+	<script defer src="/assets/js/main.js"></script>
+</head>
+<body data-page="social-skills">
+	<header id="app-header"></header>
+	<main class="container fade-in">
+		<nav class="breadcrumbs" id="breadcrumbs" aria-label="Breadcrumb"></nav>
+		
+		<section aria-label="Social Skills Overview" style="margin-bottom:24px;">
+			<div class="card">
+				<div class="card__body">
+					<h1 class="card__title">🤝 Social Skills Training</h1>
+					<p class="card__text">Practice conversations, learn to make friends, and build confidence in social situations!</p>
+					<div class="skills-progress">
+						<div class="skill-item">
+							<div class="skill-icon">💬</div>
+							<div class="skill-info">
+								<h4>Communication</h4>
+								<div class="progress-bar">
+									<div class="progress-fill" style="width: 80%"></div>
+								</div>
+								<span class="progress-text">80% Complete</span>
+							</div>
+						</div>
+						<div class="skill-item">
+							<div class="skill-icon">👥</div>
+							<div class="skill-info">
+								<h4>Making Friends</h4>
+								<div class="progress-bar">
+									<div class="progress-fill" style="width: 60%"></div>
+								</div>
+								<span class="progress-text">60% Complete</span>
+							</div>
+						</div>
+						<div class="skill-item">
+							<div class="skill-icon">😊</div>
+							<div class="skill-info">
+								<h4>Emotion Recognition</h4>
+								<div class="progress-bar">
+									<div class="progress-fill" style="width: 45%"></div>
+								</div>
+								<span class="progress-text">45% Complete</span>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<section aria-label="Role-Play Scenarios" style="margin-bottom:24px;">
+			<h2 class="section-title">🎭 Practice Scenarios</h2>
+			<div class="grid grid--2">
+				<div class="card scenario-card" data-scenario="school">
+					<div class="scenario-icon">🏫</div>
+					<div class="card__body">
+						<h3 class="card__title">At School</h3>
+						<p class="card__text">Practice talking to classmates and teachers</p>
+						<div class="scenario-difficulty">
+							<span class="difficulty-badge easy">Easy</span>
+							<span class="scenario-time">5-10 min</span>
+						</div>
+						<button class="btn btn--primary" onclick="startScenario('school')">Start Practice</button>
+					</div>
+				</div>
+				<div class="card scenario-card" data-scenario="playground">
+					<div class="scenario-icon">🎪</div>
+					<div class="card__body">
+						<h3 class="card__title">Playground</h3>
+						<p class="card__text">Learn to join games and make new friends</p>
+						<div class="scenario-difficulty">
+							<span class="difficulty-badge medium">Medium</span>
+							<span class="scenario-time">10-15 min</span>
+						</div>
+						<button class="btn btn--primary" onclick="startScenario('playground')">Start Practice</button>
+					</div>
+				</div>
+				<div class="card scenario-card" data-scenario="home">
+					<div class="scenario-icon">🏠</div>
+					<div class="card__body">
+						<h3 class="card__title">At Home</h3>
+						<p class="card__text">Practice conversations with family members</p>
+						<div class="scenario-difficulty">
+							<span class="difficulty-badge easy">Easy</span>
+							<span class="scenario-time">5-8 min</span>
+						</div>
+						<button class="btn btn--primary" onclick="startScenario('home')">Start Practice</button>
+					</div>
+				</div>
+				<div class="card scenario-card" data-scenario="store">
+					<div class="scenario-icon">🛒</div>
+					<div class="card__body">
+						<h3 class="card__title">At the Store</h3>
+						<p class="card__text">Practice asking for help and being polite</p>
+						<div class="scenario-difficulty">
+							<span class="difficulty-badge hard">Hard</span>
+							<span class="scenario-time">15-20 min</span>
+						</div>
+						<button class="btn btn--primary" onclick="startScenario('store')">Start Practice</button>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- Role-Play Modal -->
+		<div id="roleplay-modal" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.8);z-index:1000;display:flex;align-items:center;justify-content:center;">
+			<div style="position:relative;width:90%;max-width:600px;background:#fff;border-radius:12px;overflow:hidden;box-shadow:var(--shadow-lg);">
+				<button id="close-roleplay" style="position:absolute;top:12px;right:12px;background:rgba(0,0,0,0.5);color:#fff;border:none;border-radius:50%;width:32px;height:32px;cursor:pointer;z-index:1001;display:flex;align-items:center;justify-content:center;">×</button>
+				
+				<div id="roleplay-content" style="padding:24px;">
+					<div id="scenario-intro">
+						<h2 id="scenario-title" style="margin:0 0 16px 0;color:var(--color-primary);"></h2>
+						<p id="scenario-description" style="margin:0 0 20px 0;"></p>
+						<div id="ai-character" style="display:flex;align-items:center;gap:12px;margin-bottom:20px;padding:16px;background:var(--color-bg);border-radius:12px;">
+							<div id="character-avatar" style="font-size:32px;width:48px;height:48px;display:flex;align-items:center;justify-content:center;background:var(--color-primary);border-radius:50%;"></div>
+							<div>
+								<h4 id="character-name" style="margin:0 0 4px 0;"></h4>
+								<p id="character-message" style="margin:0;font-style:italic;"></p>
+							</div>
+						</div>
+						<button class="btn btn--primary btn--lg" onclick="startConversation()">Start Conversation</button>
+					</div>
+					
+					<div id="conversation-area" style="display:none;">
+						<div id="conversation-messages" style="max-height:300px;overflow-y:auto;margin-bottom:16px;padding:16px;background:var(--color-bg);border-radius:12px;">
+							<!-- Messages will be added here -->
+						</div>
+						<div id="response-options" style="display:flex;flex-direction:column;gap:8px;">
+							<!-- Response options will be added here -->
+						</div>
+					</div>
+					
+					<div id="conversation-complete" style="display:none;text-align:center;">
+						<div style="font-size:48px;margin-bottom:16px;">🎉</div>
+						<h3 style="color:var(--color-primary);margin-bottom:12px;">Great Job!</h3>
+						<p style="margin-bottom:20px;">You did an excellent job with this conversation!</p>
+						<div id="feedback-scores" style="display:flex;justify-content:center;gap:16px;margin-bottom:20px;">
+							<div class="score-item">
+								<div class="score-icon">💬</div>
+								<div class="score-label">Communication</div>
+								<div class="score-value">85%</div>
+							</div>
+							<div class="score-item">
+								<div class="score-icon">😊</div>
+								<div class="score-label">Friendliness</div>
+								<div class="score-value">90%</div>
+							</div>
+							<div class="score-item">
+								<div class="score-icon">🎯</div>
+								<div class="score-label">Confidence</div>
+								<div class="score-value">80%</div>
+							</div>
+						</div>
+						<button class="btn btn--primary" onclick="closeRoleplay()">Continue Learning</button>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<section aria-label="Emotion Recognition" style="margin-bottom:24px;">
+			<h2 class="section-title">😊 Emotion Recognition</h2>
+			<div class="card">
+				<div class="card__body">
+					<h3 class="card__title">How are they feeling?</h3>
+					<p class="card__text">Look at the faces and choose the correct emotion.</p>
+					<div class="emotion-game">
+						<div class="emotion-face" id="current-face">😊</div>
+						<div class="emotion-options">
+							<button class="emotion-btn" data-emotion="happy">😊 Happy</button>
+							<button class="emotion-btn" data-emotion="sad">😢 Sad</button>
+							<button class="emotion-btn" data-emotion="angry">😠 Angry</button>
+							<button class="emotion-btn" data-emotion="surprised">😲 Surprised</button>
+							<button class="emotion-btn" data-emotion="scared">😨 Scared</button>
+							<button class="emotion-btn" data-emotion="excited">🤩 Excited</button>
+						</div>
+						<div id="emotion-feedback" style="margin-top:16px;text-align:center;"></div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<section aria-label="Progress Tracking">
+			<h2 class="section-title">📊 Your Progress</h2>
+			<div class="grid grid--2">
+				<div class="card">
+					<div class="card__body">
+						<h3 class="card__title">This Week</h3>
+						<div class="progress-chart">
+							<div class="chart-bar">
+								<div class="bar-label">Monday</div>
+								<div class="bar-fill" style="height: 60%"></div>
+							</div>
+							<div class="chart-bar">
+								<div class="bar-label">Tuesday</div>
+								<div class="bar-fill" style="height: 80%"></div>
+							</div>
+							<div class="chart-bar">
+								<div class="bar-label">Wednesday</div>
+								<div class="bar-fill" style="height: 45%"></div>
+							</div>
+							<div class="chart-bar">
+								<div class="bar-label">Thursday</div>
+								<div class="bar-fill" style="height: 90%"></div>
+							</div>
+							<div class="chart-bar">
+								<div class="bar-label">Friday</div>
+								<div class="bar-fill" style="height: 70%"></div>
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="card">
+					<div class="card__body">
+						<h3 class="card__title">Achievements</h3>
+						<div class="achievement-list">
+							<div class="achievement-item">
+								<span class="achievement-icon">🏆</span>
+								<div>
+									<h4>Conversation Starter</h4>
+									<p>Completed 5 role-play scenarios</p>
+								</div>
+							</div>
+							<div class="achievement-item">
+								<span class="achievement-icon">😊</span>
+								<div>
+									<h4>Emotion Expert</h4>
+									<p>Recognized 20 emotions correctly</p>
+								</div>
+							</div>
+							<div class="achievement-item">
+								<span class="achievement-icon">🤝</span>
+								<div>
+									<h4>Friend Maker</h4>
+									<p>Practiced making friends 10 times</p>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+	</main>
+	<footer id="app-footer"></footer>
+	<style>
+		.skills-progress {
+			display: flex;
+			flex-direction: column;
+			gap: 16px;
+			margin-top: 20px;
+		}
+		.skill-item {
+			display: flex;
+			align-items: center;
+			gap: 16px;
+			padding: 16px;
+			background: var(--color-bg);
+			border-radius: 12px;
+		}
+		.skill-icon {
+			font-size: 24px;
+			width: 40px;
+			text-align: center;
+		}
+		.skill-info {
+			flex: 1;
+		}
+		.skill-info h4 {
+			margin: 0 0 8px 0;
+			font-size: 16px;
+		}
+		.scenario-card {
+			text-align: center;
+			position: relative;
+		}
+		.scenario-icon {
+			font-size: 48px;
+			margin-bottom: 12px;
+		}
+		.scenario-difficulty {
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			margin: 12px 0;
+		}
+		.difficulty-badge {
+			padding: 4px 8px;
+			border-radius: 12px;
+			font-size: 12px;
+			font-weight: 600;
+		}
+		.difficulty-badge.easy {
+			background: #D1FAE5;
+			color: #065F46;
+		}
+		.difficulty-badge.medium {
+			background: #FEF3C7;
+			color: #92400E;
+		}
+		.difficulty-badge.hard {
+			background: #FEE2E2;
+			color: #991B1B;
+		}
+		.scenario-time {
+			font-size: 12px;
+			color: var(--text-light-color);
+		}
+		.emotion-game {
+			text-align: center;
+		}
+		.emotion-face {
+			font-size: 64px;
+			margin-bottom: 20px;
+		}
+		.emotion-options {
+			display: grid;
+			grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+			gap: 8px;
+		}
+		.emotion-btn {
+			padding: 12px;
+			border: 2px solid var(--color-bg);
+			background: white;
+			border-radius: 8px;
+			cursor: pointer;
+			transition: all 0.2s ease;
+		}
+		.emotion-btn:hover {
+			border-color: var(--color-primary);
+			background: var(--color-bg);
+		}
+		.emotion-btn.correct {
+			border-color: #10B981;
+			background: #D1FAE5;
+		}
+		.emotion-btn.incorrect {
+			border-color: #EF4444;
+			background: #FEE2E2;
+		}
+		.progress-chart {
+			display: flex;
+			align-items: end;
+			gap: 8px;
+			height: 120px;
+			margin-top: 16px;
+		}
+		.chart-bar {
+			flex: 1;
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+		}
+		.bar-fill {
+			width: 100%;
+			background: var(--color-primary);
+			border-radius: 4px 4px 0 0;
+			margin-bottom: 8px;
+			transition: height 0.3s ease;
+		}
+		.bar-label {
+			font-size: 12px;
+			color: var(--text-light-color);
+		}
+		.achievement-list {
+			display: flex;
+			flex-direction: column;
+			gap: 12px;
+		}
+		.achievement-item {
+			display: flex;
+			align-items: center;
+			gap: 12px;
+			padding: 12px;
+			background: var(--color-bg);
+			border-radius: 8px;
+		}
+		.achievement-icon {
+			font-size: 20px;
+		}
+		.score-item {
+			text-align: center;
+		}
+		.score-icon {
+			font-size: 24px;
+			margin-bottom: 4px;
+		}
+		.score-label {
+			font-size: 12px;
+			color: var(--text-light-color);
+			margin-bottom: 4px;
+		}
+		.score-value {
+			font-size: 18px;
+			font-weight: bold;
+			color: var(--color-primary);
+		}
+		.section-title {
+			font-family: var(--font-heading);
+			font-size: 24px;
+			margin-bottom: 16px;
+			color: var(--color-primary);
+		}
+	</style>
+	<script>
+		var currentScenario = null;
+		var conversationStep = 0;
+		var emotionGameScore = 0;
+		var emotions = ['😊', '😢', '😠', '😲', '😨', '🤩'];
+		var emotionNames = ['happy', 'sad', 'angry', 'surprised', 'scared', 'excited'];
+		var currentEmotion = 0;
+
+		function startScenario(scenario) {
+			currentScenario = scenario;
+			var modal = document.getElementById('roleplay-modal');
+			var title = document.getElementById('scenario-title');
+			var description = document.getElementById('scenario-description');
+			var avatar = document.getElementById('character-avatar');
+			var name = document.getElementById('character-name');
+			var message = document.getElementById('character-message');
+
+			var scenarios = {
+				'school': {
+					title: 'At School',
+					description: 'You\'re in class and need to ask your teacher a question.',
+					avatar: '👩‍🏫',
+					name: 'Ms. Johnson',
+					message: 'Hello! I\'m your teacher. How can I help you today?'
+				},
+				'playground': {
+					title: 'On the Playground',
+					description: 'You want to join a game that other kids are playing.',
+					avatar: '👦',
+					name: 'Alex',
+					message: 'Hi! We\'re playing tag. Do you want to join us?'
+				},
+				'home': {
+					title: 'At Home',
+					description: 'You need to ask your parent for help with something.',
+					avatar: '👩',
+					name: 'Mom',
+					message: 'Hi sweetie! What do you need help with?'
+				},
+				'store': {
+					title: 'At the Store',
+					description: 'You need to ask a store employee where to find something.',
+					avatar: '👨‍💼',
+					name: 'Store Clerk',
+					message: 'Hello! Welcome to our store. How can I help you?'
+				}
+			};
+
+			var scenarioData = scenarios[scenario];
+			title.textContent = scenarioData.title;
+			description.textContent = scenarioData.description;
+			avatar.textContent = scenarioData.avatar;
+			name.textContent = scenarioData.name;
+			message.textContent = scenarioData.message;
+
+			modal.style.display = 'flex';
+			document.body.style.overflow = 'hidden';
+		}
+
+		function startConversation() {
+			document.getElementById('scenario-intro').style.display = 'none';
+			document.getElementById('conversation-area').style.display = 'block';
+			
+			// Add initial message
+			addMessage('ai', 'Hello! How are you today?');
+			
+			// Add response options
+			addResponseOptions([
+				'I\'m good, thank you!',
+				'I\'m okay, how are you?',
+				'I\'m excited to be here!'
+			]);
+		}
+
+		function addMessage(sender, text) {
+			var messagesArea = document.getElementById('conversation-messages');
+			var messageDiv = document.createElement('div');
+			messageDiv.className = 'message ' + sender;
+			messageDiv.innerHTML = '<strong>' + (sender === 'ai' ? 'AI Character' : 'You') + ':</strong> ' + text;
+			messagesArea.appendChild(messageDiv);
+			messagesArea.scrollTop = messagesArea.scrollHeight;
+		}
+
+		function addResponseOptions(options) {
+			var optionsArea = document.getElementById('response-options');
+			optionsArea.innerHTML = '';
+			
+			options.forEach(function(option) {
+				var button = document.createElement('button');
+				button.className = 'btn btn--secondary';
+				button.textContent = option;
+				button.onclick = function() {
+					selectResponse(option);
+				};
+				optionsArea.appendChild(button);
+			});
+		}
+
+		function selectResponse(response) {
+			addMessage('user', response);
+			conversationStep++;
+			
+			// Simulate AI response
+			setTimeout(function() {
+				var aiResponses = [
+					'That\'s wonderful to hear!',
+					'Great! I\'m doing well too.',
+					'That\'s so nice of you to say!',
+					'Thank you for sharing that with me.'
+				];
+				var aiResponse = aiResponses[Math.floor(Math.random() * aiResponses.length)];
+				addMessage('ai', aiResponse);
+				
+				if (conversationStep >= 3) {
+					// End conversation
+					setTimeout(function() {
+						document.getElementById('conversation-area').style.display = 'none';
+						document.getElementById('conversation-complete').style.display = 'block';
+					}, 1000);
+				} else {
+					// Continue conversation
+					setTimeout(function() {
+						addResponseOptions([
+							'Thank you!',
+							'You\'re welcome!',
+							'That\'s nice of you!'
+						]);
+					}, 1000);
+				}
+			}, 1000);
+		}
+
+		function closeRoleplay() {
+			document.getElementById('roleplay-modal').style.display = 'none';
+			document.body.style.overflow = '';
+			
+			// Reset for next time
+			document.getElementById('scenario-intro').style.display = 'block';
+			document.getElementById('conversation-area').style.display = 'none';
+			document.getElementById('conversation-complete').style.display = 'none';
+			document.getElementById('conversation-messages').innerHTML = '';
+			conversationStep = 0;
+		}
+
+		// Emotion recognition game
+		function startEmotionGame() {
+			showNextEmotion();
+		}
+
+		function showNextEmotion() {
+			currentEmotion = Math.floor(Math.random() * emotions.length);
+			document.getElementById('current-face').textContent = emotions[currentEmotion];
+			document.getElementById('emotion-feedback').innerHTML = '';
+		}
+
+		document.addEventListener('DOMContentLoaded', function() {
+			// Close modal handlers
+			document.getElementById('close-roleplay').addEventListener('click', closeRoleplay);
+			document.getElementById('roleplay-modal').addEventListener('click', function(e) {
+				if (e.target === this) {
+					closeRoleplay();
+				}
+			});
+
+			// Emotion game
+			document.querySelectorAll('.emotion-btn').forEach(function(btn) {
+				btn.addEventListener('click', function() {
+					var selectedEmotion = this.getAttribute('data-emotion');
+					var correctEmotion = emotionNames[currentEmotion];
+					
+					// Clear previous feedback
+					document.querySelectorAll('.emotion-btn').forEach(function(b) {
+						b.classList.remove('correct', 'incorrect');
+					});
+					
+					if (selectedEmotion === correctEmotion) {
+						this.classList.add('correct');
+						emotionGameScore++;
+						document.getElementById('emotion-feedback').innerHTML = '<div style="color: #10B981; font-weight: bold;">✅ Correct! Great job!</div>';
+					} else {
+						this.classList.add('incorrect');
+						document.getElementById('emotion-feedback').innerHTML = '<div style="color: #EF4444; font-weight: bold;">❌ Not quite. Try again!</div>';
+					}
+					
+					// Show next emotion after delay
+					setTimeout(function() {
+						showNextEmotion();
+					}, 2000);
+				});
+			});
+
+			// Start emotion game
+			startEmotionGame();
+		});
+	</script>
+</body>
+</html>
+

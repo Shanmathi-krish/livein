@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Memory Match - FosterQuest</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="/assets/css/theme.css">
+	<style>
+		.board { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; }
+		.tile { position:relative; aspect-ratio:1/1; border-radius:12px; background:#e2e8f0; cursor:pointer; transform-style:preserve-3d; transition:transform .3s; }
+		.tile.is-flipped { transform: rotateY(180deg); }
+		.face { position:absolute; inset:0; display:grid; place-items:center; font-size:28px; backface-visibility:hidden; border-radius:12px; }
+		.face--front { background:#94a3b8; color:#fff; }
+		.face--back { background:#fff; transform: rotateY(180deg); box-shadow: var(--shadow-md); }
+	</style>
+	<script defer src="/assets/js/main.js"></script>
+</head>
+<body data-page="games">
+	<header id="app-header"></header>
+	<main class="container fade-in">
+		<nav class="breadcrumbs" id="breadcrumbs" aria-label="Breadcrumb"></nav>
+		<section class="card" aria-labelledby="game-title">
+			<div class="card__body">
+				<h1 id="game-title" class="card__title">Memory Match</h1>
+				<p class="card__text">Flip two cards to find a pair. Match all to win!</p>
+				<div class="board" id="board"></div>
+			</div>
+		</section>
+	</main>
+	<footer id="app-footer"></footer>
+	<script>
+	(function(){
+		var icons = ['🍎','🍌','🍇','🍓','🍊','🍉','🍍','🥝'];
+		var deck = icons.concat(icons).sort(function(){return Math.random()-0.5});
+		var first = null, lock = false, matched = 0;
+		var board = document.getElementById('board');
+		deck.forEach(function(symbol){
+			var tile = document.createElement('button');
+			tile.className = 'tile'; tile.setAttribute('aria-label','Card'); tile.innerHTML = '<div class="face face--front">?</div><div class="face face--back">'+symbol+'</div>';
+			tile.addEventListener('click', function(){
+				if(lock || tile.classList.contains('is-flipped')) return;
+				tile.classList.add('is-flipped');
+				if(!first){ first = {tile: tile, symbol: symbol}; return; }
+				lock = true;
+				if(first.symbol === symbol){
+					matched += 2; lock = false; first = null;
+					if(matched === deck.length){
+						var t = document.createElement('div');
+						t.className = 'toast'; t.innerHTML = '<span>Great job! You matched all!</span>';
+						document.body.appendChild(t); setTimeout(function(){t.remove()}, 2500);
+					}
+				} else {
+					setTimeout(function(){ tile.classList.remove('is-flipped'); first.tile.classList.remove('is-flipped'); first = null; lock = false; }, 800);
+				}
+			});
+			board.appendChild(tile);
+		});
+	})();
+	</script>
+</body>
+</html>
+
+

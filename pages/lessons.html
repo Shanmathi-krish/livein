@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>FosterQuest - Lessons</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="/assets/css/theme.css">
+	<script defer src="/assets/js/main.js"></script>
+</head>
+<body data-page="lessons">
+	<header id="app-header"></header>
+	<main class="container fade-in">
+		<nav class="breadcrumbs" id="breadcrumbs" aria-label="Breadcrumb"></nav>
+
+		<!-- Page Header -->
+		<section class="page-header">
+			<div class="page-header-content">
+				<div class="page-header-text">
+					<h1 class="page-title">Interactive Lessons</h1>
+					<p class="page-subtitle">Discover engaging lessons tailored to your learning level. Each lesson includes videos, interactive content, and fun activities!</p>
+				</div>
+				<div class="page-header-stats">
+					<div class="stat-item">
+						<span class="stat-number">24</span>
+						<span class="stat-label">Available Lessons</span>
+					</div>
+					<div class="stat-item">
+						<span class="stat-number">6</span>
+						<span class="stat-label">Subjects</span>
+					</div>
+					<div class="stat-item">
+						<span class="stat-number">LKG-5</span>
+						<span class="stat-label">Grade Levels</span>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- Filters Section -->
+		<section class="filters-section">
+			<div class="filters-card">
+				<h3 class="filters-title">Filter Lessons</h3>
+				<div class="filters-grid">
+					<div class="filter-group">
+						<label for="filter-standard" class="filter-label">Standard</label>
+						<select id="filter-standard" class="select">
+							<option value="all">All Standards</option>
+							<option value="LKG">LKG (Lower Kindergarten)</option>
+							<option value="UKG">UKG (Upper Kindergarten)</option>
+							<option value="1">Grade 1</option>
+							<option value="2">Grade 2</option>
+							<option value="3">Grade 3</option>
+							<option value="4">Grade 4</option>
+							<option value="5">Grade 5</option>
+						</select>
+					</div>
+					<div class="filter-group">
+						<label for="filter-subject" class="filter-label">Subject</label>
+						<select id="filter-subject" class="select">
+							<option value="all">All Subjects</option>
+							<option value="math">Mathematics</option>
+							<option value="english">English</option>
+							<option value="science">Science</option>
+							<option value="colors">Colors & Shapes</option>
+						</select>
+					</div>
+					<div class="filter-group">
+						<label for="filter-difficulty" class="filter-label">Difficulty</label>
+						<select id="filter-difficulty" class="select">
+							<option value="all">All Levels</option>
+							<option value="beginner">Beginner</option>
+							<option value="intermediate">Intermediate</option>
+							<option value="advanced">Advanced</option>
+						</select>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<section class="grid grid--3" aria-label="Lesson Cards" style="margin-top:24px;" id="lessons-container">
+			<!-- Math Lessons -->
+			<div class="card lesson-card" data-standard="1" data-subject="math" data-difficulty="beginner">
+				<img class="card__media" src="/assets/img/thumb-math.svg" alt="Math video" />
+				<div class="card__body">
+					<div class="lesson-badges">
+						<span class="badge badge--primary">Grade 1</span>
+						<span class="badge badge--secondary">Math</span>
+					</div>
+					<h3 class="card__title" id="lesson-1-text">Addition Basics</h3>
+					<p class="card__text">Learn to add numbers with fun apple examples! Perfect for beginners.</p>
+					<div class="lesson-actions">
+						<button class="btn btn--primary" onclick="openVideoModal('2bN9fGfQ5xA', 'Addition Basics')">
+							<img src="/assets/img/play.svg" alt="Play" width="16" height="16" />
+							Watch Video
+						</button>
+						<button class="btn btn--secondary" data-tts-target="#lesson-1-text">
+							<img src="/assets/img/speaker.svg" alt="Read" width="16" height="16" />
+							Read Aloud
+						</button>
+					</div>
+				</div>
+			</div>
+
+			<div class="card lesson-card" data-standard="2" data-subject="math" data-difficulty="intermediate">
+				<img class="card__media" src="/assets/img/thumb-math.svg" alt="Math video" />
+				<div class="card__body">
+					<div class="lesson-badges">
+						<span class="badge badge--primary">Grade 2</span>
+						<span class="badge badge--secondary">Math</span>
+					</div>
+					<h3 class="card__title" id="lesson-2-text">Subtraction Made Easy</h3>
+					<p class="card__text">Master subtraction with colorful blocks and interactive examples.</p>
+					<div class="lesson-actions">
+						<button class="btn btn--primary" onclick="openVideoModal('hq3yfQnllfQ', 'Subtraction Made Easy')">
+							<img src="/assets/img/play.svg" alt="Play" width="16" height="16" />
+							Watch Video
+						</button>
+						<button class="btn btn--secondary" data-tts-target="#lesson-2-text">
+							<img src="/assets/img/speaker.svg" alt="Read" width="16" height="16" />
+							Read Aloud
+						</button>
+					</div>
+				</div>
+			</div>
+
+			<!-- English Lessons -->
+			<div class="card lesson-card" data-standard="1" data-subject="english" data-difficulty="beginner">
+				<img class="card__media" src="/assets/img/thumb-english.svg" alt="English video" />
+				<div class="card__body">
+					<div class="lesson-badges">
+						<span class="badge badge--primary">Grade 1</span>
+						<span class="badge badge--accent">English</span>
+					</div>
+					<h3 class="card__title" id="lesson-3-text">Phonics Fun</h3>
+					<p class="card__text">Sounds and letters made easy with fun animations and songs.</p>
+					<div class="lesson-actions">
+						<button class="btn btn--primary" onclick="openVideoModal('1Z5bZx0-7oU', 'Phonics Fun')">
+							<img src="/assets/img/play.svg" alt="Play" width="16" height="16" />
+							Watch Video
+						</button>
+						<button class="btn btn--secondary" data-tts-target="#lesson-3-text">
+							<img src="/assets/img/speaker.svg" alt="Read" width="16" height="16" />
+							Read Aloud
+						</button>
+					</div>
+				</div>
+			</div>
+
+			<div class="card lesson-card" data-standard="2" data-subject="english" data-difficulty="intermediate">
+				<img class="card__media" src="/assets/img/thumb-english.svg" alt="English video" />
+				<div class="card__body">
+					<div class="lesson-badges">
+						<span class="badge badge--primary">Grade 2</span>
+						<span class="badge badge--accent">English</span>
+					</div>
+					<h3 class="card__title" id="lesson-4-text">Reading Comprehension</h3>
+					<p class="card__text">Learn to understand stories and answer questions about what you read.</p>
+					<div class="lesson-actions">
+						<button class="btn btn--primary" onclick="openVideoModal('2bN9fGfQ5xA', 'Reading Comprehension')">
+							<img src="/assets/img/play.svg" alt="Play" width="16" height="16" />
+							Watch Video
+						</button>
+						<button class="btn btn--secondary" data-tts-target="#lesson-4-text">
+							<img src="/assets/img/speaker.svg" alt="Read" width="16" height="16" />
+							Read Aloud
+						</button>
+					</div>
+				</div>
+			</div>
+
+			<!-- Science Lessons -->
+			<div class="card lesson-card" data-standard="3" data-subject="science" data-difficulty="intermediate">
+				<img class="card__media" src="/assets/img/thumb-science.svg" alt="Science video" />
+				<div class="card__body">
+					<div class="lesson-badges">
+						<span class="badge badge--primary">Grade 3</span>
+						<span class="badge badge--success">Science</span>
+					</div>
+					<h3 class="card__title" id="lesson-5-text">Plants and Animals</h3>
+					<p class="card__text">Discover the amazing world of living things around us!</p>
+					<div class="lesson-actions">
+						<button class="btn btn--primary" onclick="openVideoModal('hq3yfQnllfQ', 'Plants and Animals')">
+							<img src="/assets/img/play.svg" alt="Play" width="16" height="16" />
+							Watch Video
+						</button>
+						<button class="btn btn--secondary" data-tts-target="#lesson-5-text">
+							<img src="/assets/img/speaker.svg" alt="Read" width="16" height="16" />
+							Read Aloud
+						</button>
+					</div>
+				</div>
+			</div>
+
+			<!-- Colors & Shapes -->
+			<div class="card lesson-card" data-standard="LKG" data-subject="colors" data-difficulty="beginner">
+				<img class="card__media" src="/assets/img/thumb-colors.svg" alt="Colors video" />
+				<div class="card__body">
+					<div class="lesson-badges">
+						<span class="badge badge--primary">LKG</span>
+						<span class="badge badge--warning">Colors</span>
+					</div>
+					<h3 class="card__title" id="lesson-6-text">Colors Around Us</h3>
+					<p class="card__text">Identify and name basic colors with fun games and activities.</p>
+					<div class="lesson-actions">
+						<button class="btn btn--primary" onclick="openVideoModal('1Z5bZx0-7oU', 'Colors Around Us')">
+							<img src="/assets/img/play.svg" alt="Play" width="16" height="16" />
+							Watch Video
+						</button>
+						<button class="btn btn--secondary" data-tts-target="#lesson-6-text">
+							<img src="/assets/img/speaker.svg" alt="Read" width="16" height="16" />
+							Read Aloud
+						</button>
+					</div>
+				</div>
+			</div>
+		</section>
+	</main>
+	<footer id="app-footer"></footer>
+	
+	<!-- YouTube Modal -->
+	<div id="video-modal" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.8);z-index:1000;display:flex;align-items:center;justify-content:center;">
+		<div style="position:relative;width:90%;max-width:800px;background:#fff;border-radius:12px;overflow:hidden;box-shadow:var(--shadow-lg);">
+			<button id="close-modal" style="position:absolute;top:12px;right:12px;background:rgba(0,0,0,0.5);color:#fff;border:none;border-radius:50%;width:32px;height:32px;cursor:pointer;z-index:1001;display:flex;align-items:center;justify-content:center;">×</button>
+			<div style="position:relative;padding-top:56.25%;">
+				<iframe id="modal-video" src="" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;" allowfullscreen></iframe>
+			</div>
+			<div style="padding:16px;">
+				<h3 id="modal-title" style="margin:0;color:#0f172a;"></h3>
+			</div>
+		</div>
+	</div>
+	
+	<script>
+		function openVideoModal(videoId, title){
+			var modal = document.getElementById('video-modal');
+			var iframe = document.getElementById('modal-video');
+			var titleEl = document.getElementById('modal-title');
+			
+			iframe.src = 'https://www.youtube.com/embed/' + videoId + '?autoplay=1';
+			titleEl.textContent = title;
+			modal.style.display = 'flex';
+			document.body.style.overflow = 'hidden';
+		}
+		
+		function closeVideoModal(){
+			var modal = document.getElementById('video-modal');
+			var iframe = document.getElementById('modal-video');
+			
+			modal.style.display = 'none';
+			iframe.src = '';
+			document.body.style.overflow = '';
+		}
+		
+		function filterLessons(){
+			var standardFilter = document.getElementById('filter-standard').value;
+			var subjectFilter = document.getElementById('filter-subject').value;
+			var difficultyFilter = document.getElementById('filter-difficulty').value;
+			var lessons = document.querySelectorAll('.lesson-card');
+			
+			lessons.forEach(function(lesson){
+				var standard = lesson.getAttribute('data-standard');
+				var subject = lesson.getAttribute('data-subject');
+				var difficulty = lesson.getAttribute('data-difficulty');
+				
+				var showStandard = standardFilter === 'all' || standard === standardFilter;
+				var showSubject = subjectFilter === 'all' || subject === subjectFilter;
+				var showDifficulty = difficultyFilter === 'all' || difficulty === difficultyFilter;
+				
+				if(showStandard && showSubject && showDifficulty){
+					lesson.style.display = 'block';
+					lesson.style.animation = 'fadeIn 0.3s ease-in';
+				} else {
+					lesson.style.display = 'none';
+				}
+			});
+		}
+		
+		// Event listeners
+		document.addEventListener('DOMContentLoaded', function(){
+			// Filter event listeners
+			document.getElementById('filter-standard').addEventListener('change', filterLessons);
+			document.getElementById('filter-subject').addEventListener('change', filterLessons);
+			document.getElementById('filter-difficulty').addEventListener('change', filterLessons);
+			
+			// Modal event listeners
+			document.getElementById('close-modal').addEventListener('click', closeVideoModal);
+			document.getElementById('video-modal').addEventListener('click', function(e){
+				if(e.target === this){
+					closeVideoModal();
+				}
+			});
+			
+			// Close modal with Escape key
+			document.addEventListener('keydown', function(e){
+				if(e.key === 'Escape'){
+					closeVideoModal();
+				}
+			});
+		});
+	</script>
+</body>
+</html>
+
+

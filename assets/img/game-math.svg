@@ -1,0 +1,16 @@
+<svg width="200" height="120" viewBox="0 0 200 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="200" height="120" fill="#E6F3FF"/>
+<circle cx="100" cy="60" r="35" fill="#6EC1E4"/>
+<text x="85" y="70" font-family="Arial" font-size="24" fill="white">1+1</text>
+<text x="100" y="70" font-family="Arial" font-size="24" fill="white">=</text>
+<text x="115" y="70" font-family="Arial" font-size="24" fill="white">2</text>
+<circle cx="50" cy="30" r="8" fill="#FFD97D"/>
+<circle cx="150" cy="30" r="8" fill="#FFD97D"/>
+<circle cx="50" cy="90" r="8" fill="#FF7F7F"/>
+<circle cx="150" cy="90" r="8" fill="#FF7F7F"/>
+<text x="100" y="110" text-anchor="middle" font-family="Poppins" font-size="14" fill="#2D3748">Math</text>
+</svg>
+
+
+
+
